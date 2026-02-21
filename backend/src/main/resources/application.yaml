@@ -16,3 +16,7 @@ spring:
     hibernate:
       ddl-auto: none
     show-sql: true
+  ollama:
+    url: http://localhost:11434
+    default-model: qwen3.5:cloud
+    default-stream: false
