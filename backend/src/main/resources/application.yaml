@@ -20,3 +20,13 @@ spring:
     url: http://localhost:11434
     default-model: qwen3.5:cloud
     default-stream: false
+  resilience4j:
+    retry:
+      instances:
+        symptomAnalyzerRetry:
+          max-attempts: 3
+          wait-duration: 200ms
+          retry-exceptions:
+            - com.fasterxml.jackson.core.JsonProcessingException
+          ignore-exceptions:
+            - java.lang.IllegalArgumentException

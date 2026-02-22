@@ -15,8 +15,8 @@ public class OllamaService {
         this.properties = properties;
     }
 
-    public String generate(String question, String model) {
-        OllamaRequestDto request = new OllamaRequestDto(model, question, properties.defaultStream(), 10);
+    public String generate(String prompt, String model) {
+        OllamaRequestDto request = new OllamaRequestDto(model, prompt, properties.defaultStream(), 10);
         try {
             OllamaResponseDto response = webClient.post()
                     .uri("/api/generate")
@@ -30,7 +30,7 @@ public class OllamaService {
         }
     }
 
-    public String generate(String question) {
-        return this.generate(question, properties.defaultModel());
+    public String generate(String prompt) {
+        return this.generate(prompt, properties.defaultModel());
     }
 }
