@@ -1,6 +1,8 @@
 spring:
   application:
     name: symptom-assistant
+  config:
+    import: "optional:file:.env[.properties]"
   datasource:
     url: ${POSTGRES_URL}
     username: ${POSTGRES_USER}
@@ -17,9 +19,10 @@ spring:
       ddl-auto: none
     show-sql: true
   ollama:
-    url: http://ollama:11434
-    default-model: qwen3.5:cloud
+    url: ${OLLAMA_URL}
+    default-model: ${OLLAMA_MODEL}
     default-stream: false
+    apiKey: ${OLLAMA_API_KEY}
   resilience4j:
     retry:
       instances:

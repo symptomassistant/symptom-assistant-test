@@ -6,5 +6,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record OllamaProperties(
         String url,
         String defaultModel,
-        boolean defaultStream
+        boolean defaultStream,
+        String apiKey
 ) {}
