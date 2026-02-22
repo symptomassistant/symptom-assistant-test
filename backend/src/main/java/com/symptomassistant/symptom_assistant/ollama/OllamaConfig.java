@@ -13,6 +13,7 @@ public class OllamaConfig {
     public WebClient ollamaWebClient(OllamaProperties properties) {
         return WebClient.builder()
                 .baseUrl(properties.url())
+                .defaultHeader("Authorization", "Bearer " + properties.apiKey())
                 .build();
     }
 }

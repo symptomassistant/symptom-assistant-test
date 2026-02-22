@@ -26,11 +26,11 @@ services:
     env_file:
       - ./backend/.env
 
-  ollama:
-    image: ollama/ollama
-    command: ["serve"]
-    volumes:
-      - ~/.ollama:/root/.ollama:ro
+  # ollama:
+  #   image: ollama/ollama
+  #   command: ["serve"]
+  #   volumes:
+  #     - ~/.ollama:/root/.ollama:ro
 
 volumes:
   db_data:
