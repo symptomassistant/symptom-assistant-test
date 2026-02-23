@@ -1,11 +1,9 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer;
 
-import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ResponseDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.QuestionDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageDto;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,10 +20,10 @@ public class SymptomAnalyzerController {
         this.symptomAnalyzerService = service;
     }
 
-    @PostMapping("/question")
-    public ResponseEntity<?> askQuestion(@RequestBody() QuestionDto reqBody) {
+    @PostMapping("")
+    public ResponseEntity<?> sendMessage(@RequestBody() MessageDto reqBody) {
         try {
-            ResponseDto res = this.symptomAnalyzerService.getAnswer(reqBody.question());
+            ResponseDto res = this.symptomAnalyzerService.getResponse(reqBody.content());
             return ResponseEntity.ok(res);
         } catch (JsonProcessingException e) {
             ProblemDetail err = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
