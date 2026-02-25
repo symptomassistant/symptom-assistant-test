@@ -1,4 +1,4 @@
-package com.symptomassistant.symptom_assistant.auth;
+package com.symptomassistant.symptom_assistant.auth.user;
 
 import com.symptomassistant.symptom_assistant.user.entity.User;
 import org.jspecify.annotations.NullMarked;
@@ -32,4 +32,6 @@ public class UserDetailsImpl implements UserDetails {
     public String getUsername() {
         return user.getUsername();
     }
+
+    public Long getId() { return user.getId(); }
 }

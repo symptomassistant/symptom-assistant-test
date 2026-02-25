@@ -3,80 +3,60 @@ package com.symptomassistant.symptom_assistant.auth;
 import com.symptomassistant.symptom_assistant.auth.dto.LoginDto;
 import com.symptomassistant.symptom_assistant.auth.dto.SignUpDto;
 import com.symptomassistant.symptom_assistant.auth.dto.SignUpResponseDto;
-import com.symptomassistant.symptom_assistant.auth.jwt.JwtService;
-import com.symptomassistant.symptom_assistant.user.UserService;
-import com.symptomassistant.symptom_assistant.user.entity.User;
+import com.symptomassistant.symptom_assistant.auth.dto.Tokens;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.util.WebUtils;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
-    private final AuthenticationManager authenticationManager;
-    private final JwtService jwtService;
-    private final UserService userService;
-    private final PasswordEncoder passwordEncoder;
+    private final AuthService authService;
 
-    public AuthController(
-            AuthenticationManager authenticationManager,
-            JwtService jwtService,
-            UserService userService,
-            PasswordEncoder passwordEncoder
-    ) {
-        this.authenticationManager = authenticationManager;
-        this.jwtService = jwtService;
-        this.userService = userService;
-        this.passwordEncoder = passwordEncoder;
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDto req, HttpServletResponse res) {
-        Authentication auth = authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        req.username(),
-                        req.password()
-                )
-        );
-
-        String role = auth.getAuthorities().iterator().next().getAuthority();
-        String accessToken = jwtService.generateAccessToken(req.username(), role);
-        String refreshToken = jwtService.generateRefreshToken(req.username(), role);
-
-        setCookies(res, "access", accessToken);
-        setCookies(res, "refresh", refreshToken);
+        Tokens tokens = this.authService.login(req.username(), req.password());
+        setCookies(res, "access", tokens.access());
+        setCookies(res, "refresh", tokens.refresh());
 
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/sign-up")
     public ResponseEntity<?> signUp(@RequestBody SignUpDto req, HttpServletResponse res) {
-        if (this.userService.findByUsername(req.username()).isPresent()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exists");
+        SignUpResponseDto user = this.authService.createUser(req.username(), req.password(), req.role());
+
+        Tokens tokens = this.authService.generateTokens(user.id(), user.username(), user.role().toString());
+        setCookies(res, "access", tokens.access());
+        setCookies(res, "refresh", tokens.refresh());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(user);
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<?> refresh(HttpServletRequest req, HttpServletResponse res) {
+        Cookie refresh = WebUtils.getCookie(req, "refresh");
+        if (refresh == null) {
+            throw new BadCredentialsException("No refresh token");
         }
 
-        String hashed = passwordEncoder.encode(req.password());
-        User user = this.userService.create(req.username(), hashed, req.role());
+        Tokens tokens = this.authService.refresh(refresh.getValue());
+        setCookies(res, "access", tokens.access());
+        setCookies(res, "refresh", tokens.refresh());
 
-        String accessToken = jwtService.generateAccessToken(req.username(), user.getRole().toString());
-        String refreshToken = jwtService.generateRefreshToken(req.username(), user.getRole().toString());
-
-        setCookies(res, "access", accessToken);
-        setCookies(res, "refresh", refreshToken);
-
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(new SignUpResponseDto(user.getId(), user.getUsername(), user.getRole()));
+        return ResponseEntity.ok().build();
     }
 
     private void setCookies(HttpServletResponse res, String name, String value) {
