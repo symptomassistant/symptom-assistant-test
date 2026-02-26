@@ -19,6 +19,7 @@ public class RefreshToken {
     private String token;
 
     @NotNull
+    @NonNull
     private OffsetDateTime expiresAt;
 
     @NotNull

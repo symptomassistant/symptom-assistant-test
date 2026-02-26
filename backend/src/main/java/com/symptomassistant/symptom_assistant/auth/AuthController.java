@@ -28,8 +28,9 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginDto req, HttpServletResponse res) {
         Tokens tokens = this.authService.login(req.username(), req.password());
-        setCookies(res, "access", tokens.access());
-        setCookies(res, "refresh", tokens.refresh());
+        setCookies(res, "access", tokens.access(), true);
+        setCookies(res, "refresh", tokens.refresh(), true);
+        setCookies(res, "csrf", tokens.csrf(), false);
 
         return ResponseEntity.ok().build();
     }
@@ -39,29 +40,47 @@ public class AuthController {
         SignUpResponseDto user = this.authService.createUser(req.username(), req.password(), req.role());
 
         Tokens tokens = this.authService.generateTokens(user.id(), user.username(), user.role().toString());
-        setCookies(res, "access", tokens.access());
-        setCookies(res, "refresh", tokens.refresh());
+        setCookies(res, "access", tokens.access(), true);
+        setCookies(res, "refresh", tokens.refresh(), true);
+        setCookies(res, "csrf", tokens.csrf(), false);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<?> refresh(HttpServletRequest req, HttpServletResponse res) {
+    public void refresh(HttpServletRequest req, HttpServletResponse res) {
         Cookie refresh = WebUtils.getCookie(req, "refresh");
         if (refresh == null) {
             throw new BadCredentialsException("No refresh token");
         }
 
         Tokens tokens = this.authService.refresh(refresh.getValue());
-        setCookies(res, "access", tokens.access());
-        setCookies(res, "refresh", tokens.refresh());
-
-        return ResponseEntity.ok().build();
+        setCookies(res, "access", tokens.access(), true);
+        setCookies(res, "refresh", tokens.refresh(), true);
+        setCookies(res, "csrf", tokens.csrf(), false);
     }
 
-    private void setCookies(HttpServletResponse res, String name, String value) {
+    @PostMapping("/logout")
+    public void logout(HttpServletRequest req, HttpServletResponse res) {
+        Cookie refreshCookie = WebUtils.getCookie(req, "refresh");
+
+        if (refreshCookie != null) {
+            this.authService.logout(refreshCookie.getValue());
+        }
+
+        setCookies(res, "access", "", true);
+        setCookies(res, "refresh", "", true);
+        setCookies(res, "csrf", "", false);
+    }
+
+    private void setCookies(
+            HttpServletResponse res,
+            String name,
+            String value,
+            Boolean httpOnly
+    ) {
         Cookie cookie = new Cookie(name, value);
-        cookie.setHttpOnly(true);
+        cookie.setHttpOnly(httpOnly);
         cookie.setPath("/");
         res.addCookie(cookie);
     }

@@ -9,6 +9,7 @@ import com.symptomassistant.symptom_assistant.auth.user.UserDetailsImpl;
 import com.symptomassistant.symptom_assistant.user.UserService;
 import com.symptomassistant.symptom_assistant.user.entity.User;
 import com.symptomassistant.symptom_assistant.user.entity.UserRole;
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,6 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -51,9 +53,10 @@ public class AuthService {
     public Tokens generateTokens(Long userId, String username, String role) {
         String accessToken = jwtService.generateAccessToken(username, role);
         String refreshToken = jwtService.generateRefreshToken(username, role);
-        this.refreshRepo.save(new RefreshToken(refreshToken, userId));
+        String csrfToken = UUID.randomUUID().toString();
 
-        return new Tokens(accessToken, refreshToken);
+        this.refreshRepo.save(new RefreshToken(refreshToken, OffsetDateTime.now().plusDays(7), userId));
+        return new Tokens(accessToken, refreshToken, csrfToken);
     }
 
     public Tokens login(String username, String password) {
@@ -100,5 +103,10 @@ public class AuthService {
         } catch (JwtException e) {
             throw new BadCredentialsException("Invalid refresh token");
         }
+    }
+
+    @Transactional
+    public void logout(String token) {
+        this.refreshRepo.deleteByToken(token);
     }
 }
