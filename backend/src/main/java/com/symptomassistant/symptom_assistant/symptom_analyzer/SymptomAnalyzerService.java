@@ -34,10 +34,10 @@ public class SymptomAnalyzerService {
     }
 
     @Retry(name = "symptomAnalyzerRetry")
-    public ResponseDto getAnswer(String question) throws JsonProcessingException {
+    public ResponseDto getResponse(String message) throws JsonProcessingException {
         String prompt = basePrompt
                 + "\n\nСообщение пользователя:\n"
-                + question;
+                + message;
         String rawResponse = ollamaService.generate(prompt);
         ObjectMapper mapper = new ObjectMapper();
         mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);

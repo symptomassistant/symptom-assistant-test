@@ -33,3 +33,9 @@ spring:
             - com.fasterxml.jackson.core.JsonProcessingException
           ignore-exceptions:
             - java.lang.IllegalArgumentException
+  jwt:
+    jwtSecret: ${JWT_SECRET}
+    accessExpiration: ${ACCESS_EXP}
+    refreshExpiration: ${REFRESH_EXP}
+  security:
+    clientUrl: http://localhost:3000
