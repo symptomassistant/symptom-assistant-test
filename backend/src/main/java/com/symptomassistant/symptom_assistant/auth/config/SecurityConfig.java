@@ -2,10 +2,14 @@ package com.symptomassistant.symptom_assistant.auth.config;
 
 import com.symptomassistant.symptom_assistant.auth.csrf.CsrfValidationFilter;
 import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -16,11 +20,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
+import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.util.WebUtils;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -46,7 +52,8 @@ public class SecurityConfig {
             @Qualifier("corsConfigurationSource")
             CorsConfigurationSource corsConfig,
             BearerTokenResolver cookieTokenResolver,
-            JwtAuthenticationConverter converter
+            JwtAuthenticationConverter converter,
+            AuthenticationEntryPoint entryPoint
             ) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -60,6 +67,7 @@ public class SecurityConfig {
                 )
                 .oauth2ResourceServer(oauth -> oauth
                         .bearerTokenResolver(cookieTokenResolver)
+                        .authenticationEntryPoint(entryPoint)
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)));
         return http.build();
     }
@@ -84,6 +92,18 @@ public class SecurityConfig {
         return request -> {
             Cookie cookie = WebUtils.getCookie(request, "access");
             return cookie != null ? cookie.getValue() : null;
+        };
+    }
+
+    @Bean
+    public AuthenticationEntryPoint authenticationEntryPoint(ObjectMapper mapper) {
+        return (req, res, ex) -> {
+            ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.UNAUTHORIZED);
+            problem.setDetail("Invalid or expired access token");
+
+            res.setStatus(problem.getStatus());
+            res.setContentType(MediaType.APPLICATION_JSON_VALUE);
+            mapper.writeValue(res.getOutputStream(), problem);
         };
     }
 }
