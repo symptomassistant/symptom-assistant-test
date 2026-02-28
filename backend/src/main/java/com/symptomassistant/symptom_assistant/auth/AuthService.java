@@ -50,9 +50,9 @@ public class AuthService {
         this.jwtDecoder = jwtDecoder;
     }
 
-    public Tokens generateTokens(Long userId, String username, String role) {
-        String accessToken = jwtService.generateAccessToken(username, role);
-        String refreshToken = jwtService.generateRefreshToken(username, role);
+    public Tokens generateTokens(Long userId, String role) {
+        String accessToken = jwtService.generateAccessToken(userId, role);
+        String refreshToken = jwtService.generateRefreshToken(userId, role);
         String csrfToken = UUID.randomUUID().toString();
 
         this.refreshRepo.save(new RefreshToken(refreshToken, OffsetDateTime.now().plusDays(7), userId));
@@ -66,7 +66,7 @@ public class AuthService {
 
         String role = auth.getAuthorities().iterator().next().getAuthority();
         UserDetailsImpl user = (UserDetailsImpl) auth.getPrincipal();
-        return generateTokens(user.getId(), username, role);
+        return generateTokens(user.getId(), role);
     }
 
     public SignUpResponseDto createUser(String username, String password, UserRole role) {
@@ -99,7 +99,7 @@ public class AuthService {
             String username = jwt.getSubject();
             String role = jwt.getClaimAsString("role");
 
-            return this.generateTokens(found.getUserId(), username, role);
+            return this.generateTokens(found.getUserId(), role);
         } catch (JwtException e) {
             throw new BadCredentialsException("Invalid refresh token");
         }

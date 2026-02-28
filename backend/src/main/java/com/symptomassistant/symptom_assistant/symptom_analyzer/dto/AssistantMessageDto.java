@@ -2,8 +2,7 @@ package com.symptomassistant.symptom_assistant.symptom_analyzer.dto;
 
 import java.util.List;
 
-public record ResponseDto(
-        List<String> describedSymptoms,
+public record AssistantMessageDto(
         List<String> possibleCauses,
         UrgencyStatus urgency,
         List<String> recommendations,

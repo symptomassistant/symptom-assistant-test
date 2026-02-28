@@ -39,7 +39,7 @@ public class AuthController {
     public ResponseEntity<?> signUp(@RequestBody SignUpDto req, HttpServletResponse res) {
         SignUpResponseDto user = this.authService.createUser(req.username(), req.password(), req.role());
 
-        Tokens tokens = this.authService.generateTokens(user.id(), user.username(), user.role().toString());
+        Tokens tokens = this.authService.generateTokens(user.id(), user.role().toString());
         setCookies(res, "access", tokens.access(), true);
         setCookies(res, "refresh", tokens.refresh(), true);
         setCookies(res, "csrf", tokens.csrf(), false);

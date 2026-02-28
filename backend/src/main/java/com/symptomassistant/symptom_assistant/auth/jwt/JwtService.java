@@ -19,9 +19,9 @@ public class JwtService {
         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateAccessToken(String username, String role) {
+    public String generateAccessToken(Long userId, String role) {
         return Jwts.builder()
-                .subject(username)
+                .subject(userId.toString())
                 .claim("type", "access")
                 .claim("role", role)
                 .issuedAt(new Date())
@@ -31,9 +31,9 @@ public class JwtService {
                 .compact();
     }
 
-    public String generateRefreshToken(String username, String role) {
+    public String generateRefreshToken(Long userId, String role) {
         return Jwts.builder()
-                .subject(username)
+                .subject(userId.toString())
                 .claim("type", "refresh")
                 .claim("role", role)
                 .issuedAt(new Date())
