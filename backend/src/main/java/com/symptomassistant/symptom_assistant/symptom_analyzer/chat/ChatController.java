@@ -1,18 +1,21 @@
-package com.symptomassistant.symptom_assistant.symptom_analyzer;
+package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.symptomassistant.symptom_assistant.auth.user.UserDetailsImpl;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ChatDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.CreateChatResponseDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.UserMessageDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/symptom-analyzer")
+@RequestMapping("/chat")
 public class ChatController {
     private final ChatService chatService;
 
@@ -21,10 +24,21 @@ public class ChatController {
     }
 
     @PostMapping("")
-    public ResponseEntity<?> processMessage(@RequestBody() MessageDto reqBody) {
+    public CreateChatResponseDto create(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        return new CreateChatResponseDto(this.chatService.create(userId));
+    }
+
+    @PostMapping("/{chatId}")
+    public ResponseEntity<?> processMessage(
+            @PathVariable Long chatId,
+            @RequestBody() UserMessageDto reqBody
+    ) {
         try {
             AssistantMessageDto res = this.chatService.processMessage(
-                    reqBody.chatId(),
+                    chatId,
                     reqBody.content()
             );
             return ResponseEntity.ok(res);
@@ -36,5 +50,8 @@ public class ChatController {
         }
     }
 
-
+    @GetMapping("/{chatId}")
+    public ChatDto getMessages(@PathVariable Long chatId) {
+        return new ChatDto(this.chatService.getMessages(chatId));
+    }
 }

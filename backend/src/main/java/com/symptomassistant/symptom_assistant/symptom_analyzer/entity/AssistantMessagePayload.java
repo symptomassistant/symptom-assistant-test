@@ -1,22 +1,31 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.UrgencyStatus;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-import java.time.OffsetDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "assistant_messages")
+@Table(name = "assistant_message_payload")
 @Getter
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
-public class AssistantMessage {
+public class AssistantMessagePayload {
+    @Id
+    private Long messageId;
+
+    @NonNull
+    @MapsId
+    @OneToOne
+    @JoinColumn(name = "message_id")
+    @JsonIgnore
+    private Message message;
+
     @NonNull
     private List<String> possibleCauses;
 

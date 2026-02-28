@@ -1,18 +1,26 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
-import java.time.OffsetDateTime;
-
 @Entity
-@Table(name = "user_messages")
+@Table(name = "user_message_payload")
 @Getter
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
-public class UserMessage {
+public class UserMessagePayload {
+    @Id
+    private Long messageId;
+
+    @NonNull
+    @MapsId
+    @OneToOne
+    @JoinColumn(name = "message_id")
+    @JsonIgnore
+    private Message message;
+
     @NonNull
     private String content;
 }

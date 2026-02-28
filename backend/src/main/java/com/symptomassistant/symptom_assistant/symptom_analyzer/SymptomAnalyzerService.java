@@ -17,20 +17,20 @@ import java.util.List;
 import java.util.Set;
 
 @Service
-public class ChatService {
+public class SymptomAnalyzerService {
     private final OllamaService ollamaService;
     private final String symptomAnalysisPrompt;
     private final String assistantResponsePrompt;
     private final SymptomsDictionaryService symptomsDictionaryService;
 
-    public ChatService(
+    public SymptomAnalyzerService(
             OllamaService ollamaService,
             SymptomsDictionaryService symptomsDictionaryService
     ) {
         this.ollamaService = ollamaService;
         this.symptomsDictionaryService = symptomsDictionaryService;
         this.symptomAnalysisPrompt = this.readPrompt("symptom_analysis.txt");
-        this.assistantResponsePrompt = this.readPrompt("assistant_response");
+        this.assistantResponsePrompt = this.readPrompt("assistant_response.txt");
     }
 
     public String readPrompt(String promptFileName) {

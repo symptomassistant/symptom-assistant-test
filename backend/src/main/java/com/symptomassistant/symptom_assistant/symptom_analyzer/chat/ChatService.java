@@ -1,62 +1,64 @@
-package com.symptomassistant.symptom_assistant.symptom_analyzer;
+package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.SymptomAnalyzerService;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.AssistantMessage;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Chat;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Symptom;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.UserMessage;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.AssistantMessageRepository;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.ChatRepository;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.SymptomRepository;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.UserMessageRepository;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Service
 public class ChatService {
     private final ChatRepository chatRepository;
-    private final UserMessageRepository userMessageRepository;
-    private final AssistantMessageRepository assistantMessageRepository;
+    private final MessageRepository messageRepository;
     private final SymptomRepository symptomRepository;
     private final SymptomAnalyzerService symptomAnalyzerService;
 
     public ChatService(
             ChatRepository chatRepository,
-            UserMessageRepository userMessageRepository,
-            AssistantMessageRepository assistantMessageRepository,
+            MessageRepository messageRepository,
             SymptomRepository symptomRepository,
             SymptomAnalyzerService symptomAnalyzerService
     ) {
         this.chatRepository = chatRepository;
-        this.userMessageRepository = userMessageRepository;
-        this.assistantMessageRepository = assistantMessageRepository;
+        this.messageRepository = messageRepository;
         this.symptomRepository = symptomRepository;
         this.symptomAnalyzerService = symptomAnalyzerService;
     }
 
+    @Transactional
     public AssistantMessageDto processMessage(Long chatId, String content) throws JsonProcessingException {
-        this.userMessageRepository.save(new UserMessage(chatId, content));
+        Message userMessage = new Message(chatId, OffsetDateTime.now(), MessageType.USER);
+        userMessage.setUserPayload(new UserMessagePayload(userMessage, content));
+        this.messageRepository.save(userMessage);
 
         List<Long> messageSymptoms = this.symptomAnalyzerService.getSymptomsFromMessage(content);
         this.chatRepository.addSymptomsToChat(chatId, messageSymptoms);
 
         List<Symptom> userSymptoms = this.symptomRepository.findAllByChatId(chatId);
         AssistantMessageDto dto = this.symptomAnalyzerService.getAssistantResponse(content, userSymptoms);
-        this.assistantMessageRepository.save(
-                new AssistantMessage(
-                    chatId,
-                    dto.possibleCauses(),
-                    dto.recommendations(),
-                    dto.urgency()
-            )
-        );
+
+        Message assistantMessage = new Message(chatId, OffsetDateTime.now(), MessageType.ASSISTANT);
+        assistantMessage.setAssistantPayload(new AssistantMessagePayload(
+                assistantMessage,
+                dto.possibleCauses(),
+                dto.recommendations(),
+                dto.urgency()
+        ));
+        this.messageRepository.save(assistantMessage);
 
         return dto;
     }
 
-    public void createChat(Long userId) {
-        this.chatRepository.save(new Chat(userId));
+    public Long create(Long userId) {
+        return this.chatRepository.save(new Chat(userId)).getId();
+    }
+
+    public List<Message> getMessages(Long chatId) {
+        return this.messageRepository.findChatById(chatId);
     }
 }
