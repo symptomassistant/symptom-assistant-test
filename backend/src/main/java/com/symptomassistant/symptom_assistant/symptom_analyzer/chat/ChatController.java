@@ -1,7 +1,7 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ResponseDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageDto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -13,17 +13,20 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/symptom-analyzer")
-public class SymptomAnalyzerController {
-    private final SymptomAnalyzerService symptomAnalyzerService;
+public class ChatController {
+    private final ChatService chatService;
 
-    public SymptomAnalyzerController(SymptomAnalyzerService service) {
-        this.symptomAnalyzerService = service;
+    public ChatController(ChatService chatService) {
+        this.chatService = chatService;
     }
 
     @PostMapping("")
-    public ResponseEntity<?> sendMessage(@RequestBody() MessageDto reqBody) {
+    public ResponseEntity<?> processMessage(@RequestBody() MessageDto reqBody) {
         try {
-            ResponseDto res = this.symptomAnalyzerService.getResponse(reqBody.content());
+            AssistantMessageDto res = this.chatService.processMessage(
+                    reqBody.chatId(),
+                    reqBody.content()
+            );
             return ResponseEntity.ok(res);
         } catch (JsonProcessingException e) {
             ProblemDetail err = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
@@ -32,4 +35,6 @@ public class SymptomAnalyzerController {
             return ResponseEntity.status(err.getStatus()).body(err);
         }
     }
+
+
 }
