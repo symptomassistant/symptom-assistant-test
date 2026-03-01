@@ -12,6 +12,7 @@ import lombok.*;
 @RequiredArgsConstructor
 public class UserMessagePayload {
     @Id
+    @JsonIgnore
     private Long messageId;
 
     @NonNull

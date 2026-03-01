@@ -2,10 +2,7 @@ package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.auth.user.UserDetailsImpl;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ChatDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.CreateChatResponseDto;
-import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.UserMessageDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +34,7 @@ public class ChatController {
             @RequestBody() UserMessageDto reqBody
     ) {
         try {
-            AssistantMessageDto res = this.chatService.processMessage(
+            MessageResponseDto res = this.chatService.processMessage(
                     chatId,
                     reqBody.content()
             );
