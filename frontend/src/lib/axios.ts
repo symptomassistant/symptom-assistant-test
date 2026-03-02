@@ -22,14 +22,14 @@ api.interceptors.request.use((config) => {
 // общий промис - чтобы одновременные запросы не вызывали каждый по refresh'у
 let refreshPromise: Promise<void> | null = null;
 
-axios.interceptors.response.use(
+api.interceptors.response.use(
     (res: AxiosResponse<unknown, unknown>) => res,
     async (err: AxiosError<unknown, unknown>) => {
         const originalRequest = err.config as InternalAxiosRequestConfig<unknown> & {
             _retry?: boolean;
         };
 
-        if (err.response?.status === 401 || originalRequest?._retry) {
+        if (err.response?.status !== 401 || originalRequest?._retry) {
             return Promise.reject(err);
         }
 

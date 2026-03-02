@@ -1,33 +1,61 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import * as z from 'zod';
-import { signUp } from '../api';
-import SubmitButton from '@/ui/btn/SubmitButton';
+import SubmitButton from '@/ui/btn/Button';
+import { useAuth } from '@/app/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import Form from '@/ui/form/Form';
+import GhostButton from '@/ui/btn/Button'
+import Input from '@/ui/input/Input';
+import { useState } from 'react';
 
 const signUpSchema = z.object({
-    name: z.string().nonempty(),
-    email: z.string().email(),
+    username: z.string().nonempty(),
     password: z.string().min(8, { message: 'Password too short' })
 })
 
 type SignUpFormValues = z.infer<typeof signUpSchema>
 
-const SignUpForm = () => {
+const SignUpForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
     const { register, handleSubmit, formState: { errors } } = useForm<SignUpFormValues>({
         resolver: zodResolver(signUpSchema)
     })
 
+    const [formError, setFormError] = useState<string | null>(null)
+    
+    const { signUp } = useAuth()
+    const navigate = useNavigate()
+
     const onSubmit: SubmitHandler<SignUpFormValues> = async (data) => {
-        const user = await signUp({ ...data, role: 'USER' })
+        try {
+            await signUp({ ...data, role: 'PATIENT' })
+            navigate('/home')
+        } catch (err: any) {
+            setFormError(err.message)
+        }
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <input {...register('name')} />
-            <input {...register('email')} />
-            <input {...register('password')} type="password" />
-            <SubmitButton type="submit">Зарегистрироваться</SubmitButton>
-        </form>
+        <Form onSubmit={handleSubmit(onSubmit)} title="Зарегистрироваться">
+            <Input
+                {...register('username')}
+                label="Username"
+                error={errors.username ? 'Обязательное поле' : (formError ? formError : null)}
+                onFocus={() => setFormError(null)}
+            />
+            <Input
+                {...register('password')}
+                label="Пароль"
+                type="password"
+                error={errors.password ? 'Обязательное поле, не менее 8 символов' : null}
+            />
+
+            <SubmitButton type="submit" variant="submit">Зарегистрироваться</SubmitButton>
+
+            <GhostButton type="button" variant="ghost" onClick={onSwitch}>
+                Уже есть аккаунт? Войти
+            </GhostButton>
+        </Form>
     )
 }
 

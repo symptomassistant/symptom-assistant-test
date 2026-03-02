@@ -1,17 +1,22 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import AuthProvider from "./AuthProvider"
-import MainPage from "@/pages/MainPage"
-import LoginForm from "@/features/auth/components/loginForm/LoginForm"
+import HomePage from "@/pages/HomePage"
 import PrivateRoute from "./PrivateRoute"
+import LoginPage from "@/pages/login/LoginPage"
+import ProtectedAuthRoute from "./ProtectedAuthRoute"
 
 const App = () => {
     return (
         <BrowserRouter>
             <AuthProvider>
                 <Routes>
-                    <Route path="/login" element={<LoginForm />} />
-                    <Route path="/home" element={<PrivateRoute><MainPage /></PrivateRoute>} />
-                    <Route path="*" element={<Navigate to="/login" replace />} />
+                    <Route path="/auth" element={
+                        <ProtectedAuthRoute>
+                            <LoginPage />
+                        </ProtectedAuthRoute>
+                    } />
+                    <Route path="/home" element={<PrivateRoute><HomePage /></PrivateRoute>} />
+                    <Route path="*" element={<Navigate to="/auth" replace />} />
                 </Routes>
             </AuthProvider>
         </BrowserRouter>

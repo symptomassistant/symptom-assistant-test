@@ -1,10 +1,11 @@
 import type React from "react"
+import styles from './UserMessage.module.scss'
 
 const UserMessage: React.FC<{ content: string }> = ({ content }) => {
     return (
-        <div className="user-message">
+        <li className={styles.userMessage}>
             {content}
-        </div>
+        </li>
     )
 }
 

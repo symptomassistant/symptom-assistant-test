@@ -4,7 +4,7 @@ import UserMessage from "./userMessage/UserMessage"
 
 const MessageList: React.FC<{ messages: Message[] }> = ({ messages }) => {
     return (
-        <div>
+        <ul>
             {messages.map(m =>
                 m.kind === "user"
                 ? <UserMessage key={m.id} content={m.content} />
@@ -16,7 +16,7 @@ const MessageList: React.FC<{ messages: Message[] }> = ({ messages }) => {
                     urgency={m.urgency}
                 />
             )}
-        </div>
+        </ul>
     )
 }
 

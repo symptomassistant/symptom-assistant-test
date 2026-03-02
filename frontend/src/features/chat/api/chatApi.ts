@@ -1,6 +1,7 @@
 import api from '@/lib/axios'
 import type { Message, MessageDto } from '../types/message'
 import { mapMessage } from '../utils/messageMapper'
+import type { Chat } from '../types/chat'
 
 export const getMessages = async (signal: AbortSignal, chatId: number): Promise<Message[]> => {
     const { data } = await api.get<MessageDto[]>(`/chat/${chatId}`, { signal })
@@ -24,4 +25,9 @@ export const sendMessage = async (content: string, chatId: number):
         userMessage: mapMessage(data.userMessage),
         assistantMessage: mapMessage(data.assistantMessage)
     }
+}
+
+export const getChats = async (): Promise<Chat[]> => {
+    const { data } = await api.get<Chat[]>('/chat')
+    return data
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { login as loginApi, logout as logoutApi, signUp as signUpApi } from "@/api/auth"
 import { AuthContext } from "@/app/AuthContext"
 import type { LoginCredentialsDto, SignUpCredentialsDto } from "@/types/auth"
+import axios from "axios"
 
 const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null)
@@ -20,16 +21,30 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
         await loginApi(credentials)
         const u = await getUser()
         setUser(u)
+        setLoading(false)
     }
 
     const logout = async () => {
         await logoutApi()
         setUser(null)
+        setLoading(false)
     }
 
     const signUp = async (credentials: SignUpCredentialsDto) => {
-        const u = await signUpApi(credentials)
-        setUser(u)
+        try {
+            const u = await signUpApi(credentials)
+            setUser(u)
+        } catch (err) {
+            if (axios.isAxiosError(err)) {
+                if (err.response?.status === 409) {
+                    throw new Error('Такой пользователь уже существует')
+                }
+                throw new Error(err.response?.data?.detail || 'Ошибка регистрации')
+            }
+            throw err
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (

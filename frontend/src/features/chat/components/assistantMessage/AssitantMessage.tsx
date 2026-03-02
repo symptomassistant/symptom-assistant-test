@@ -1,5 +1,6 @@
 import type React from "react"
 import type { UrgencyStatus } from "../../types/message"
+import styles from './AssistantMessage.module.scss'
 
 interface AssistantMessageProps {
     possibleCauses: string[],
@@ -11,9 +12,9 @@ interface AssistantMessageProps {
 const AssistantMessage: React.FC<AssistantMessageProps>
     = ({ possibleCauses, recommendations, doctors, urgency }) => {
         return (
-            <div className="assistant-message">
+            <li className={styles.assistantMessage}>
                 {possibleCauses}
-            </div>
+            </li>
         )
     }
 
