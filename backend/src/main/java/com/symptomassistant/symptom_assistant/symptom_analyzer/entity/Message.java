@@ -1,5 +1,7 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -14,6 +16,7 @@ import java.time.OffsetDateTime;
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class Message {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,6 +24,7 @@ public class Message {
 
     @NonNull
     @NotNull
+    @JsonIgnore
     private Long chatId;
 
     @NonNull

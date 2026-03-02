@@ -17,6 +17,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AssistantMessagePayload {
     @Id
+    @JsonIgnore
     private Long messageId;
 
     @NonNull
@@ -38,5 +39,6 @@ public class AssistantMessagePayload {
     @Column(columnDefinition = "urgency")
     private UrgencyStatus urgency;
 
+    @NonNull
     private List<String> doctors;
 }

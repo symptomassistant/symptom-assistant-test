@@ -21,6 +21,10 @@ public class Chat {
     @NonNull
     private Long userId;
 
+    @NotNull
+    @NonNull
+    private String title;
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "chats_symptoms",
