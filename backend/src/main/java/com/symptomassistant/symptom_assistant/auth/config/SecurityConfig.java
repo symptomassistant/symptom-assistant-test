@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
@@ -47,6 +48,24 @@ public class SecurityConfig {
     }
 
     @Bean
+    @Order(1)
+    public SecurityFilterChain authChain(
+            HttpSecurity http,
+            @Qualifier("corsConfigurationSource")
+            CorsConfigurationSource corsConfig
+    ) throws Exception {
+        http
+                .securityMatcher("/auth/**")
+                .cors(cors -> cors.configurationSource(corsConfig))
+                .csrf(csrf -> csrf.disable())
+                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
+                .sessionManagement(s ->
+                        s.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+        return http.build();
+    }
+
+    @Bean
+    @Order(2)
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             @Qualifier("corsConfigurationSource")
@@ -54,7 +73,7 @@ public class SecurityConfig {
             BearerTokenResolver cookieTokenResolver,
             JwtAuthenticationConverter converter,
             AuthenticationEntryPoint entryPoint
-            ) throws Exception {
+    ) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .addFilterBefore(new CsrfValidationFilter(), BearerTokenAuthenticationFilter.class)
@@ -62,7 +81,6 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(cors -> cors.configurationSource(corsConfig))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth -> oauth
@@ -99,7 +117,7 @@ public class SecurityConfig {
     public AuthenticationEntryPoint authenticationEntryPoint(ObjectMapper mapper) {
         return (req, res, ex) -> {
             ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.UNAUTHORIZED);
-            problem.setDetail("Invalid or expired access token");
+            problem.setDetail(ex.toString());
 
             res.setStatus(problem.getStatus());
             res.setContentType(MediaType.APPLICATION_JSON_VALUE);

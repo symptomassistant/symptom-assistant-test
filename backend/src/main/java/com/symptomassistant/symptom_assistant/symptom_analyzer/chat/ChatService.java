@@ -3,6 +3,7 @@ package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.SymptomAnalyzerService;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ChatDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageResponseDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
@@ -56,11 +57,16 @@ public class ChatService {
         return new MessageResponseDto(savedUserMessage, savedAssistantMessage);
     }
 
-    public Long create(Long userId) {
-        return this.chatRepository.save(new Chat(userId)).getId();
+    public ChatDto create(Long userId, String title) {
+        Chat chat = this.chatRepository.save(new Chat(userId, title));
+        return new ChatDto(chat.getId(), chat.getTitle());
     }
 
     public List<Message> getMessages(Long chatId) {
         return this.messageRepository.findChatById(chatId);
+    }
+
+    public List<ChatDto> getChats(Long userId) {
+        return this.chatRepository.findAllByUserId(userId, ChatDto.class);
     }
 }

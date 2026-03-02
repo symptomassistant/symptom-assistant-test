@@ -1,15 +1,16 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.symptomassistant.symptom_assistant.auth.user.UserDetailsImpl;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.*;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Message;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/chat")
@@ -20,13 +21,28 @@ public class ChatController {
         this.chatService = chatService;
     }
 
+    public record CreateChatDto (
+            String title
+    ) {}
+
     @PostMapping("")
-    public CreateChatResponseDto create(
+    public ChatDto create(
+            @RequestBody CreateChatDto reqBody,
             @AuthenticationPrincipal Jwt jwt
     ) {
         Long userId = Long.valueOf(jwt.getSubject());
-        return new CreateChatResponseDto(this.chatService.create(userId));
+        return this.chatService.create(userId, reqBody.title());
     }
+
+    @GetMapping("")
+    public List<ChatDto> getChats(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        return this.chatService.getChats(userId);
+    }
+
+    public record UserMessageDto(
+            String content
+    ) {}
 
     @PostMapping("/{chatId}")
     public ResponseEntity<?> processMessage(
@@ -47,8 +63,12 @@ public class ChatController {
         }
     }
 
+    public record ChatMessagesDto (
+            List<Message> messages
+    ) {}
+
     @GetMapping("/{chatId}")
-    public ChatDto getMessages(@PathVariable Long chatId) {
-        return new ChatDto(this.chatService.getMessages(chatId));
+    public ChatMessagesDto getMessages(@PathVariable Long chatId) {
+        return new ChatMessagesDto(this.chatService.getMessages(chatId));
     }
 }
