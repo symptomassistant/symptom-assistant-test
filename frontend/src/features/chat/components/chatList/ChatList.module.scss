@@ -1,0 +1,98 @@
+.wrapper {
+    width: 280px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    background: #ffffff;
+}
+
+.header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    
+    margin: 10px;
+}
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    overflow-y: auto;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 14px;
+    margin: 0 8px;
+
+    border-radius: 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.item:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.title {
+    flex: 1;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete {
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+
+    opacity: 0;
+    transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .item:hover .delete {
+        opacity: 1;
+    }
+}
+
+@media (hover: none) {
+    .delete {
+        opacity: 1;
+    }
+}
+
+.delete:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 14px;
+    }
+}

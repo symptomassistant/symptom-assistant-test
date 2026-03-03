@@ -71,4 +71,9 @@ public class ChatController {
     public ChatMessagesDto getMessages(@PathVariable Long chatId) {
         return new ChatMessagesDto(this.chatService.getMessages(chatId));
     }
+
+    @DeleteMapping("/{chatId}")
+    public void deleteChat(@PathVariable Long chatId) {
+        this.chatService.deleteChat(chatId);
+    }
 }

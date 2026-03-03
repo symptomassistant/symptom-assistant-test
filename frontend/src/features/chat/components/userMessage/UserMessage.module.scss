@@ -1,4 +1,17 @@
 .userMessage {
-    width: min-content;
-    color: red;
+    align-self: flex-end;
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 16px 16px 4px 16px;
+    background: #2563eb;
+    color: white;
+    font-size: 18px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+@media (max-width: 768px) {
+    .userMessage {
+        font-size: 16px;
+    }
 }

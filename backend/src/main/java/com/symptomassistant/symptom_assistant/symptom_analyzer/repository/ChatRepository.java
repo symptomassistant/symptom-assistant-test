@@ -27,5 +27,5 @@ public interface ChatRepository extends JpaRepository<Chat, Long> {
             @Param("symptomIds") List<Long> symptomIds
     );
 
-    <T> List<T> findAllByUserId(Long userId, Class<T> type);
+    <T> List<T> findAllByUserIdOrderByIdDesc(Long userId, Class<T> type);
 }

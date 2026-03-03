@@ -2,9 +2,14 @@ import type { Message } from "../types/message"
 import AssistantMessage from "./assistantMessage/AssitantMessage"
 import UserMessage from "./userMessage/UserMessage"
 
-const MessageList: React.FC<{ messages: Message[] }> = ({ messages }) => {
+interface MessageListProps {
+    messages: Message[],
+    className?: string
+}
+
+const MessageList: React.FC<MessageListProps> = ({ messages, className }) => {
     return (
-        <ul>
+        <ul className={className}>
             {messages.map(m =>
                 m.kind === "user"
                 ? <UserMessage key={m.id} content={m.content} />

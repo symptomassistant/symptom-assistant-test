@@ -4,8 +4,8 @@ import { mapMessage } from '../utils/messageMapper'
 import type { Chat } from '../types/chat'
 
 export const getMessages = async (signal: AbortSignal, chatId: number): Promise<Message[]> => {
-    const { data } = await api.get<MessageDto[]>(`/chat/${chatId}`, { signal })
-    return data.map(m => mapMessage(m))
+    const { data } = await api.get<{ messages: MessageDto[]}>(`/chat/${chatId}`, { signal })
+    return data.messages.map(m => mapMessage(m))
 }
 
 interface SendMessageResponseDto {
@@ -30,4 +30,13 @@ export const sendMessage = async (content: string, chatId: number):
 export const getChats = async (): Promise<Chat[]> => {
     const { data } = await api.get<Chat[]>('/chat')
     return data
+}
+
+export const createChat = async (properties: { title: string }): Promise<Chat> => {
+    const { data } = await api.post<Chat>('/chat', properties)
+    return data
+}
+
+export const deleteChat = async (chatId: number): Promise<void> => {
+    await api.delete(`/chat/${chatId}`)
 }
