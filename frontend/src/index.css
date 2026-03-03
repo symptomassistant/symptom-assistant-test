@@ -8,6 +8,7 @@
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+  font-size: 18px;
 
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -16,11 +17,6 @@
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  justify-content: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
 
 button {
@@ -31,6 +27,5 @@ button {
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-  }
+  :root {}
 }

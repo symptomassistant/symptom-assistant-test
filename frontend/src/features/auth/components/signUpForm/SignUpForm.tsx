@@ -10,8 +10,8 @@ import Input from '@/ui/input/Input';
 import { useState } from 'react';
 
 const signUpSchema = z.object({
-    username: z.string().nonempty(),
-    password: z.string().min(8, { message: 'Password too short' })
+    username: z.string().min(1, 'Обязательное поле'),
+    password: z.string().min(8, { message: 'Обязательное поле, не менее 8 символов' })
 })
 
 type SignUpFormValues = z.infer<typeof signUpSchema>
@@ -40,14 +40,14 @@ const SignUpForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
             <Input
                 {...register('username')}
                 label="Username"
-                error={errors.username ? 'Обязательное поле' : (formError ? formError : null)}
+                error={errors.username ? errors.username.message : formError}
                 onFocus={() => setFormError(null)}
             />
             <Input
                 {...register('password')}
                 label="Пароль"
                 type="password"
-                error={errors.password ? 'Обязательное поле, не менее 8 символов' : null}
+                error={errors.password?.message}
             />
 
             <SubmitButton type="submit" variant="submit">Зарегистрироваться</SubmitButton>

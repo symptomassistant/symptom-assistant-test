@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import AuthProvider from "./AuthProvider"
-import HomePage from "@/pages/HomePage"
+import HomePage from "@/pages/home/HomePage"
 import PrivateRoute from "./PrivateRoute"
 import LoginPage from "@/pages/login/LoginPage"
 import ProtectedAuthRoute from "./ProtectedAuthRoute"

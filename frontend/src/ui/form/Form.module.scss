@@ -1,8 +1,10 @@
 .form {
     position: relative;
 
-    width: min(400px, 100vw);
-    height: min(400px, 100vh);
+    width: min(400px, 100%);
+    min-width: 100%;
+
+    height: min(400px, 100%);
     min-height: fit-content;
 
     display: flex;
@@ -42,11 +44,8 @@
     gap: 16px;
 }
 
-@media (max-width: 480px) {
-    .form {
-        max-width: 100%;
-        min-height: auto;
-        padding: 28px 20px;
-        border-radius: 16px;
+@media (max-width: 768px) {
+    .title {
+        font-size: 22px;
     }
 }

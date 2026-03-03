@@ -67,6 +67,10 @@ public class ChatService {
     }
 
     public List<ChatDto> getChats(Long userId) {
-        return this.chatRepository.findAllByUserId(userId, ChatDto.class);
+        return this.chatRepository.findAllByUserIdOrderByIdDesc(userId, ChatDto.class);
+    }
+
+    public void deleteChat(Long chatId) {
+        this.chatRepository.deleteById(chatId);
     }
 }

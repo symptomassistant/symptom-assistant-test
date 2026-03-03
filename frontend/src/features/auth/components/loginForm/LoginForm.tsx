@@ -9,8 +9,8 @@ import GhostButton from '@/ui/btn/Button'
 import Input from "@/ui/input/Input";
 
 const loginSchema = z.object({
-    username: z.string().nonempty(),
-    password: z.string().nonempty()
+    username: z.string().min(1, 'Обязательное поле'),
+    password: z.string().min(1, 'Обязательное поле'),
 })
 
 type LoginFormValues = z.infer<typeof loginSchema>
@@ -33,13 +33,13 @@ const LoginForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
             <Input
                 {...register('username')}
                 label="Username"
-                error={errors.username ? 'Обязательное поле' : null}
+                error={errors.username?.message}
             />
             <Input
                 {...register('password')}
                 label="Пароль"
                 type="password"
-                error={errors.password ? 'Обязательное поле' : null}
+                error={errors.password?.message}
             />
 
             <SubmitButton type="submit" variant='submit'>Войти</SubmitButton>

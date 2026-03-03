@@ -7,7 +7,7 @@
     justify-content: center;
 
     border-radius: 10px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     cursor: pointer;
 
@@ -25,13 +25,10 @@
         cursor: not-allowed;
     }
 
-    /* PRIMARY (submit) */
-
     &--submit {
         background: #111827;
         color: #ffffff;
         border: 1px solid #111827;
-        width: 100%;
 
         &:hover:not(:disabled) {
             background: #1f2937;
@@ -43,7 +40,20 @@
         }
     }
 
-    /* GHOST (переключение форм) */
+    &--standard {
+        background: #111827;
+        color: #ffffff;
+        border: 1px solid #111827;
+
+        &:hover:not(:disabled) {
+            background: #1f2937;
+            border-color: #1f2937;
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+    }
 
     &--ghost {
         background: transparent;
@@ -61,5 +71,26 @@
         &:disabled {
             opacity: 0.4;
         }
+    }
+
+    &--secondary {
+        background: transparent;
+        color: #111827;
+        border: 3px solid #111827;
+
+        &:hover:not(:disabled) {
+            background: #111827;
+            color: #ffffff;
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .button {
+        font-size: 14px;
     }
 }
