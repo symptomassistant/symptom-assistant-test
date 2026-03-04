@@ -11,6 +11,7 @@ const App = () => {
         <BrowserRouter>
             <AuthProvider>
                 <Routes>
+                    <Route path="/" element={<Navigate to="/chats" />} />
                     <Route path="/auth" element={
                         <ProtectedAuthRoute>
                             <LoginPage />

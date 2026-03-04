@@ -34,11 +34,5 @@ services:
       - ./frontend:/app/
       - /app/node_modules
 
-  # ollama:
-  #   image: ollama/ollama
-  #   command: ["serve"]
-  #   volumes:
-  #     - ~/.ollama:/root/.ollama:ro
-
 volumes:
   db_data:
