@@ -5,6 +5,10 @@ import MessageList from "../MessageList"
 import MessageInput from "../messageInput/MessageInput"
 import { v4 as uuidv4 } from 'uuid'
 import styles from './Chat.module.scss'
+import Loader from "@/ui/loader/Loader"
+import TypingIndicator from "@/ui/typingIndicator/TypingIndicator"
+import axios from "axios"
+import { useNavigate } from "react-router-dom"
 
 interface ChatProps {
     chatId: number
@@ -12,20 +16,9 @@ interface ChatProps {
 
 const Chat: React.FC<ChatProps> = ({ chatId }) => {
     const [messages, setMessages] = useState<Message[]>([])
-    const [loading, setLoading] = useState(false)
+    const [messageListLoading, setMessageListLoading] = useState(false)
+    const [messageSending, setMessageSending] = useState(false)
     const [inputValue, setInputValue] = useState('')
-    const controller = new AbortController()
-
-    const loadMessages = async () => {
-        try {
-            setLoading(true)
-            const messages = await getMessages(controller.signal, chatId)
-            setMessages(messages)
-        } catch (e) {
-            console.log(e)
-        }
-        setLoading(false)
-    }
 
     const handleSend = async () => {
         if (!inputValue.trim()) return
@@ -41,6 +34,7 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
         setInputValue('')
 
         try {
+            setMessageSending(true)
             const { userMessage, assistantMessage } = await sendMessage(inputValue, chatId)
             setMessages(prev =>
                 prev.flatMap(m =>
@@ -51,11 +45,33 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
             )
         } catch (e) {
             console.log(e)
+        } finally {
+            setMessageSending(false)
         }
     }
 
+    const navigate = useNavigate()
+
     useEffect(() => {
+        const controller = new AbortController()
+        const loadMessages = async () => {
+            try {
+                setMessageListLoading(true)
+                console.log('messages loading')
+                const messages = await getMessages(controller.signal, chatId)
+                setMessages(messages)
+            } catch (err) {
+                if (axios.isAxiosError(err)) {
+                    if (err.response?.status === 404) {
+                        navigate('/chats')
+                    }
+                }
+            }
+            setMessageListLoading(false)
+        }
+
         loadMessages()
+
         return () => {
             controller.abort()
         }
@@ -63,12 +79,20 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
 
     return (
         <div className={styles.chat}>
-            <MessageList messages={messages} className={styles.messageList}/>
+            {messageListLoading ?
+                <div className={styles.loader}><Loader size={50} /></div> :
+                <div className={styles.container}>
+                    <MessageList
+                        messages={messages}
+                        className={styles.messageList}
+                    />
+                    {messageSending ? <TypingIndicator /> : <></>}
+                </div>
+            }
             <MessageInput
                 value={inputValue}
                 onChange={setInputValue}
                 onSend={handleSend}
-                className={styles.messageInput}
             />
         </div>
     )

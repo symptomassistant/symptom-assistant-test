@@ -23,7 +23,18 @@ const AssistantMessage: React.FC<AssistantMessageProps>
                             <DangerIcon />
                             <span>Уровень риска</span>
                         </div>
-                        <div className={styles.urgency}>{urgency}</div>
+                        <div
+                            className={`${styles.urgency}
+                            ${urgency === 'SAFE' ?
+                                styles.safe :
+                                urgency === 'CONCERNING' ?
+                                styles.concerning :
+                                styles.critical}`}
+                        >
+                            {urgency === 'SAFE' && 'Безопасный'}
+                            {urgency === 'CONCERNING' && 'Тревожный'}
+                            {urgency === 'CRITICAL' && 'Критический'}
+                        </div>
                     </div>
 
                     <div className={styles.section}>

@@ -4,8 +4,6 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-
-    border-right: 1px solid rgba(0, 0, 0, 0.2);
     background: #ffffff;
 }
 
@@ -45,7 +43,7 @@
 }
 
 .item:hover {
-    background: rgba(0, 0, 0, 0.05);
+    background: rgba(0, 0, 0, 0.1);
 }
 
 .title {
@@ -73,6 +71,10 @@
 
     opacity: 0;
     transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.opened {
+    background-color: rgba(0, 0, 0, 0.15);
 }
 
 @media (hover: hover) and (pointer: fine) {

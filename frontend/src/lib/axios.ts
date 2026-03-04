@@ -29,7 +29,9 @@ api.interceptors.response.use(
             _retry?: boolean;
         };
 
-        if (err.response?.status !== 401 || originalRequest?._retry) {
+        const isAuthRoute = originalRequest.url?.includes('/auth/')
+
+        if (err.response?.status !== 401 || originalRequest?._retry || isAuthRoute) {
             return Promise.reject(err);
         }
 

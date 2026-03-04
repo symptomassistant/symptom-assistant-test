@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom";
 import Form from "@/ui/form/Form";
 import GhostButton from '@/ui/btn/Button'
 import Input from "@/ui/input/Input";
+import Loader from "@/ui/loader/Loader";
+import { useState } from "react";
 
 const loginSchema = z.object({
     username: z.string().min(1, 'Обязательное поле'),
@@ -20,12 +22,18 @@ const LoginForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
         resolver: zodResolver(loginSchema)
     })
 
-    const { login } = useAuth()
+    const { loading, login } = useAuth()
     const navigate = useNavigate()
 
+    const [formError, setFormError] = useState<string | null>(null)
+
     const onSubmit: SubmitHandler<LoginFormValues> = async (credentials) => {
-        await login(credentials)
-        navigate('/home')
+        try {
+            await login(credentials)
+            navigate('/chats')
+        } catch (e: any) {
+            setFormError(e.message)
+        }
     }
 
     return (
@@ -33,7 +41,8 @@ const LoginForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
             <Input
                 {...register('username')}
                 label="Username"
-                error={errors.username?.message}
+                error={errors.username ? errors.username.message : formError}
+                onFocus={() => setFormError(null)}
             />
             <Input
                 {...register('password')}
@@ -42,7 +51,9 @@ const LoginForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
                 error={errors.password?.message}
             />
 
-            <SubmitButton type="submit" variant='submit'>Войти</SubmitButton>
+            <SubmitButton type="submit" variant='submit'>
+                {loading ? <Loader /> : "Войти"}
+            </SubmitButton>
 
             <GhostButton type="button" variant='ghost' onClick={onSwitch}>
                 Впервые здесь? Регистрация

@@ -8,7 +8,9 @@ import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageRespon
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
 import jakarta.transaction.Transactional;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -63,6 +65,9 @@ public class ChatService {
     }
 
     public List<Message> getMessages(Long chatId) {
+        this.chatRepository.findById(chatId).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found")
+        );
         return this.messageRepository.findChatById(chatId);
     }
 
@@ -71,6 +76,9 @@ public class ChatService {
     }
 
     public void deleteChat(Long chatId) {
+        this.chatRepository.findById(chatId).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found")
+        );
         this.chatRepository.deleteById(chatId);
     }
 }

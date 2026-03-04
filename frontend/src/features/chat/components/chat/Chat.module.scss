@@ -4,9 +4,12 @@
     height: 100%;
 }
 
-.messageList {
-    flex: 1;
+.container {
     overflow-y: auto;
+    flex: 1;
+}
+
+.messageList {
     list-style: none;
 
     display: flex;
@@ -15,6 +18,8 @@
     padding: 0 25px
 }
 
-.messageInput {
-    flex-shrink: 0;
+.loader {
+    flex: 1;
+    display: flex;
+    justify-content: center;
 }
