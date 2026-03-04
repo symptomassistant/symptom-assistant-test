@@ -7,10 +7,10 @@ import { useForm, type SubmitHandler } from "react-hook-form"
 import * as z from 'zod'
 import { createChat } from "../api/chatApi"
 import type { Chat } from "../types/chat"
+import { useNavigate } from "react-router-dom"
 
 interface CreateChatFormProps {
-    setChats: React.Dispatch<SetStateAction<Chat[]>>,
-    setDisplayedChat: React.Dispatch<SetStateAction<number | null>>
+    setChats: React.Dispatch<SetStateAction<Chat[]>>
 }
 
 const createChatSchema = z.object({
@@ -19,18 +19,21 @@ const createChatSchema = z.object({
 
 type CreateChatFormValues = z.infer<typeof createChatSchema>
 
-const CreateChatForm: React.FC<CreateChatFormProps> = ({ setChats, setDisplayedChat }) => {
+const CreateChatForm: React.FC<CreateChatFormProps> = ({ setChats }) => {
     const [isOpen, setOpen] = useState(false)
     const [formError, setFormError] = useState<string | null>(null)
     const { register, handleSubmit, formState: { errors }, reset } = useForm<CreateChatFormValues>({
         resolver: zodResolver(createChatSchema)
     })
+    
+    const navigate = useNavigate()
 
     const onSubmit: SubmitHandler<CreateChatFormValues> = async (properties) => {
         try {
             const chat = await createChat(properties)
             setChats(prev => [chat, ...prev])
-            setDisplayedChat(chat.id)
+
+            navigate(`/chats/${chat.id}`)
             reset()
             setOpen(false)
         } catch (e) {

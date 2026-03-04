@@ -18,19 +18,30 @@ const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, [])
 
     const login = async (credentials: LoginCredentialsDto) => {
-        await loginApi(credentials)
-        const u = await getUser()
-        setUser(u)
-        setLoading(false)
+        setLoading(true)
+        try {
+            await loginApi(credentials)
+            const u = await getUser()
+            setUser(u)
+        } catch (err) {
+            if (axios.isAxiosError(err)) {
+                throw new Error('Ошибка входа')
+            }
+            throw err
+        } finally {
+            setLoading(false)
+        }
     }
 
     const logout = async () => {
+        setLoading(true)
         await logoutApi()
         setUser(null)
         setLoading(false)
     }
 
     const signUp = async (credentials: SignUpCredentialsDto) => {
+        setLoading(true)
         try {
             const u = await signUpApi(credentials)
             setUser(u)

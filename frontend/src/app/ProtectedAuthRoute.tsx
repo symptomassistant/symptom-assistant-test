@@ -7,7 +7,7 @@ const ProtectedAuthRoute: React.FC<{ children: ReactNode }> = ({ children }) => 
     const { user } = useAuth()
 
     if (user) {
-        return <Navigate to="/home" replace />
+        return <Navigate to="/chats" replace />
     }
 
     return children;

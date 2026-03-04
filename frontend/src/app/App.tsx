@@ -4,6 +4,7 @@ import HomePage from "@/pages/home/HomePage"
 import PrivateRoute from "./PrivateRoute"
 import LoginPage from "@/pages/login/LoginPage"
 import ProtectedAuthRoute from "./ProtectedAuthRoute"
+import NotFoundPage from "@/pages/notFound/NotFoundPage"
 
 const App = () => {
     return (
@@ -15,8 +16,8 @@ const App = () => {
                             <LoginPage />
                         </ProtectedAuthRoute>
                     } />
-                    <Route path="/home" element={<PrivateRoute><HomePage /></PrivateRoute>} />
-                    <Route path="*" element={<Navigate to="/auth" replace />} />
+                    <Route path="/chats/:chatId?" element={<PrivateRoute><HomePage /></PrivateRoute>} />
+                    <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </AuthProvider>
         </BrowserRouter>

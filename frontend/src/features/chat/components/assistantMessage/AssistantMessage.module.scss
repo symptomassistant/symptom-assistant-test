@@ -43,35 +43,28 @@
     margin-bottom: 4px;
 }
 
-.card.safe {
-    border-left: 4px solid #16a34a;
-}
-
-.card.concerning {
-    border-left: 4px solid #f59e0b;
-}
-
-.card.critical {
-    border-left: 4px solid #dc2626;
-}
-
 .urgency {
     font-weight: 600;
+    font-size: 22px;
 }
 
-.safe .urgency {
+.safe {
     color: #16a34a;
 }
 
-.concerning .urgency {
+.concerning {
     color: #f59e0b;
 }
 
-.critical .urgency {
+.critical {
     color: #dc2626;
 }
 
 @media (max-width: 768px) {
+    .assistantMessage {
+        max-width: 90%;
+    }
+
     .card {
         font-size: 16px;
     }

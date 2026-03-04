@@ -29,7 +29,7 @@ const SignUpForm: React.FC<{ onSwitch: () => void }> = ({ onSwitch }) => {
     const onSubmit: SubmitHandler<SignUpFormValues> = async (data) => {
         try {
             await signUp({ ...data, role: 'PATIENT' })
-            navigate('/home')
+            navigate('/chats')
         } catch (err: any) {
             setFormError(err.message)
         }
