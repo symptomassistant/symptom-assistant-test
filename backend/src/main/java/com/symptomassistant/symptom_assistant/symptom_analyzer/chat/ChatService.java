@@ -7,6 +7,8 @@ import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ChatDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageResponseDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
+import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
+import com.symptomassistant.symptom_assistant.user.repository.DoctorProfileRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,19 +24,21 @@ import java.util.List;
 public class ChatService {
     private final ChatRepository chatRepository;
     private final MessageRepository messageRepository;
-    private final SpecializationRepository symptomRepository;
+    private final SpecializationRepository specializationRepository;
     private final SymptomAnalyzerService symptomAnalyzerService;
+    private final DoctorProfileRepository doctorProfileRepository;
 
     public ChatService(
             ChatRepository chatRepository,
             MessageRepository messageRepository,
-            SpecializationRepository symptomRepository,
-            SymptomAnalyzerService symptomAnalyzerService
-    ) {
+            SpecializationRepository specializationRepository,
+            SymptomAnalyzerService symptomAnalyzerService,
+            DoctorProfileRepository doctorProfileRepository) {
         this.chatRepository = chatRepository;
         this.messageRepository = messageRepository;
-        this.symptomRepository = symptomRepository;
+        this.specializationRepository = specializationRepository;
         this.symptomAnalyzerService = symptomAnalyzerService;
+        this.doctorProfileRepository = doctorProfileRepository;
     }
 
     @Transactional
@@ -69,6 +73,7 @@ public class ChatService {
         return new MessageResponseDto(savedUserMessage, savedAssistantMessage);
     }
 
+    @Transactional
     public ChatDto create(Long userId, String title) {
         Chat chat = this.chatRepository.save(new Chat(userId, title));
         return new ChatDto(chat.getId(), chat.getTitle());
@@ -86,10 +91,22 @@ public class ChatService {
         return this.chatRepository.findAllByUserIdOrderByIdDesc(userId, ChatDto.class);
     }
 
+    @Transactional
     public void deleteChat(Long chatId) {
         this.chatRepository.findById(chatId).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found")
         );
         this.chatRepository.deleteById(chatId);
+    }
+
+    @Transactional
+    public List<DoctorProfile> findDoctors(Long chatId) throws JsonProcessingException {
+        Chat chat = this.chatRepository.findById(chatId)
+                .orElseThrow(() ->  new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found"));
+
+        List<Long> specializationIds = this.symptomAnalyzerService.analyzeContext(chat.getContext());
+        List<DoctorProfile> doctors = doctorProfileRepository.findAllBySpecializationIds(specializationIds);
+
+        return doctors;
     }
 }

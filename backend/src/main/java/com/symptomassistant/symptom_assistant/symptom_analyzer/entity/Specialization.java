@@ -1,5 +1,6 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -23,5 +24,6 @@ public class Specialization {
     private String name;
 
     @ManyToMany(mappedBy = "specializations")
+    @JsonIgnore
     private Set<DoctorProfile> doctors;
 }

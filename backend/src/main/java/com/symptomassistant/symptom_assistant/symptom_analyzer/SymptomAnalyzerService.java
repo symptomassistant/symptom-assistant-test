@@ -29,6 +29,7 @@ public class SymptomAnalyzerService {
     private final OllamaService ollamaService;
     private final String updateContextPrompt;
     private final String assistantResponsePrompt;
+    private final String analyzeContextPrompt;
     private final SpecializationsDictionaryService specializationsDictionaryService;
 
     public SymptomAnalyzerService(
@@ -37,6 +38,7 @@ public class SymptomAnalyzerService {
         this.ollamaService = ollamaService;
         this.updateContextPrompt = this.readPrompt("update_context.txt");
         this.assistantResponsePrompt = this.readPrompt("assistant_response.txt");
+        this.analyzeContextPrompt = this.readPrompt("analyze_context.txt");
         this.specializationsDictionaryService = specializationsDictionaryService;
     }
 
@@ -120,11 +122,10 @@ public class SymptomAnalyzerService {
         return lastMessagesText.toString();
     }
 
-    @Retry(name = "symptomAnalyzerRetry")
     public String updateContext(
             String oldContext,
             List<Message> messages
-    ) throws JsonProcessingException {
+    ) {
         String prompt = updateContextPrompt
                 + "\nКонтекст:\n"
                 + oldContext
@@ -132,5 +133,17 @@ public class SymptomAnalyzerService {
                 + formatMessages(messages);
 
         return ollamaService.generatePromptAnswer(prompt);
+    }
+
+    @Retry(name = "symptomAnalysisRetry")
+    public List<Long> analyzeContext(String context) throws JsonProcessingException {
+        String prompt = analyzeContextPrompt
+                + "\nspecializations:\n"
+                + specializationsDictionaryService.getSpecializationsString()
+                + "\nКонтекст диалога:\n"
+                + context;
+        String rawResponse = ollamaService.generatePromptAnswer(prompt);
+        ObjectMapper mapper = new ObjectMapper();
+        return mapper.readValue(rawResponse, new TypeReference<List<Long>>() {});
     }
 }

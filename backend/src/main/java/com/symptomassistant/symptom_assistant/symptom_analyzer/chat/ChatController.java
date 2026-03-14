@@ -76,4 +76,16 @@ public class ChatController {
     public void deleteChat(@PathVariable Long chatId) {
         this.chatService.deleteChat(chatId);
     }
+
+    @PostMapping("/{chatId}/doctors")
+    public ResponseEntity<?> findDoctors(@PathVariable Long chatId) {
+        try {
+            return ResponseEntity.status(HttpStatus.OK).body(this.chatService.findDoctors(chatId));
+        } catch (JsonProcessingException e) {
+            ProblemDetail err = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
+            err.setTitle("The service is temporarily unavailable");
+            err.setDetail(e.getMessage());
+            return ResponseEntity.status(err.getStatus()).body(err);
+        }
+    }
 }
