@@ -5,7 +5,7 @@ import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Specializa
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
 import java.util.Set;
 
 @Entity
@@ -15,24 +15,31 @@ import java.util.Set;
 @NoArgsConstructor
 @RequiredArgsConstructor
 public class DoctorProfile {
+    @NonNull
     @Id
     @JsonIgnore
     private Long userId;
 
-    @NonNull
     @MapsId
     @OneToOne
     @JoinColumn(name = "user_id")
     @JsonIgnore
     private User user;
 
+    @NonNull
     private String address;
+    @NonNull
     private String education;
+    @NonNull
     private String description;
-    private OffsetDateTime practiceStartDate;
+    @NonNull
+    private LocalDate practiceStartDate;
+    @NonNull
     private String license;
-    private OffsetDateTime licenseIssueDate;
-    private OffsetDateTime licenseExpiryDate;
+    @NonNull
+    private LocalDate licenseIssueDate;
+    @NonNull
+    private LocalDate licenseExpiryDate;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(

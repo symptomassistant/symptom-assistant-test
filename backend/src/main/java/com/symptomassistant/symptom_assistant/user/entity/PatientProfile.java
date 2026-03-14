@@ -4,8 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.Gender;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "patient_profile")
@@ -14,19 +16,27 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 @RequiredArgsConstructor
 public class PatientProfile {
+    @NonNull
     @Id
     @JsonIgnore
     private Long userId;
 
-    @NonNull
     @MapsId
     @OneToOne
     @JoinColumn(name = "user_id")
     @JsonIgnore
     private User user;
 
+    @NonNull
     private String address;
-    private OffsetDateTime birthdate;
+    @NonNull
+    private LocalDate birthdate;
+
+    @NonNull
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private Gender gender;
+
+    @NonNull
     private String medicalHistory;
 }

@@ -1,4 +1,4 @@
-package com.symptomassistant.symptom_assistant.user;
+package com.symptomassistant.symptom_assistant.user.repository;
 
 import com.symptomassistant.symptom_assistant.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;

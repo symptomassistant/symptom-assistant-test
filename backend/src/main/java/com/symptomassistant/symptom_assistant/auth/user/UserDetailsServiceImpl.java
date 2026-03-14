@@ -1,6 +1,6 @@
 package com.symptomassistant.symptom_assistant.auth.user;
 
-import com.symptomassistant.symptom_assistant.user.UserRepository;
+import com.symptomassistant.symptom_assistant.user.repository.UserRepository;
 import com.symptomassistant.symptom_assistant.user.entity.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
