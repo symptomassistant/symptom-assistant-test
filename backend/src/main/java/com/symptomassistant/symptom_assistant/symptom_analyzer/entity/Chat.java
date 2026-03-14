@@ -11,18 +11,21 @@ import org.hibernate.type.SqlTypes;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class Chat {
+
+    public Chat(Long userId, String title) {
+        this.userId = userId;
+        this.title = title;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotNull
-    @NonNull
     private Long userId;
 
     @NotNull
-    @NonNull
     private String title;
 
     private String context;

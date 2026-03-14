@@ -11,18 +11,21 @@ import java.time.OffsetDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class RefreshToken {
+
+    public RefreshToken(String token, Long userId, OffsetDateTime expiresAt) {
+        this.token = token;
+        this.userId = userId;
+        this.expiresAt = expiresAt;
+    }
+
     @Id
     @NotNull
-    @NonNull
     private String token;
 
     @NotNull
-    @NonNull
     private OffsetDateTime expiresAt;
 
     @NotNull
-    @NonNull
     private Long userId;
 }

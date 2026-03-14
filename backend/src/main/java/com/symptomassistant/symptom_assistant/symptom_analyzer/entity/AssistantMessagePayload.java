@@ -14,31 +14,39 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class AssistantMessagePayload {
+
+    public AssistantMessagePayload(
+            Message message,
+            List<String> possibleCauses,
+            List<String> recommendations,
+            UrgencyStatus urgency,
+            List<String> doctors
+    ) {
+        this.message = message;
+        this.possibleCauses = possibleCauses;
+        this.urgency = urgency;
+        this.doctors = doctors;
+    }
+
     @Id
     @JsonIgnore
     private Long messageId;
 
-    @NonNull
     @MapsId
     @OneToOne
     @JoinColumn(name = "message_id")
     @JsonIgnore
     private Message message;
 
-    @NonNull
     private List<String> possibleCauses;
 
-    @NonNull
     private List<String> recommendations;
 
-    @NonNull
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(columnDefinition = "urgency")
     private UrgencyStatus urgency;
 
-    @NonNull
     private List<String> doctors;
 }

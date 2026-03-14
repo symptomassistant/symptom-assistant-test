@@ -17,7 +17,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -46,7 +48,7 @@ public class ChatService {
         Chat chat = this.chatRepository.findById(chatId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such chat"));
 
-        Message userMessage = new Message(chatId, OffsetDateTime.now(), MessageType.USER);
+        Message userMessage = new Message(chatId, MessageType.USER);
         userMessage.setUserPayload(new UserMessagePayload(userMessage, content));
         Message savedUserMessage = this.messageRepository.save(userMessage);
 
@@ -56,7 +58,7 @@ public class ChatService {
         AssistantMessageDto dto = this.symptomAnalyzerService
                 .getAssistantResponse(chat.getContext(), messages);
 
-        Message assistantMessage = new Message(chatId, OffsetDateTime.now(), MessageType.ASSISTANT);
+        Message assistantMessage = new Message(chatId, MessageType.ASSISTANT);
         assistantMessage.setAssistantPayload(new AssistantMessagePayload(
                 assistantMessage,
                 dto.possibleCauses(),
@@ -107,6 +109,19 @@ public class ChatService {
         List<Long> specializationIds = this.symptomAnalyzerService.analyzeContext(chat.getContext());
         List<DoctorProfile> doctors = doctorProfileRepository.findAllBySpecializationIds(specializationIds);
 
-        return doctors;
+        List<DoctorProfile> sortedDoctors = doctors.stream()
+                .filter(d -> d.getLicense() != null && !d.getLicenseExpiryDate().isBefore(LocalDate.now()))
+                .sorted(Comparator
+                        .comparing((DoctorProfile d) ->
+                                d.getEducation() == null
+                                        || d.getDescription() == null
+                                        || d.getEducation().isBlank()
+                                        || d.getDescription().isBlank())
+                        .thenComparing(DoctorProfile::getPracticeStartDate)
+                )
+                .limit(5)
+                .toList();
+
+        return sortedDoctors;
     }
 }

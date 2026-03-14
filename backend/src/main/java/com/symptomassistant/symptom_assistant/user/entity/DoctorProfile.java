@@ -13,9 +13,28 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class DoctorProfile {
-    @NonNull
+
+    public DoctorProfile(
+            Long userId,
+            String address,
+            String education,
+            String description,
+            LocalDate practiceStartDate,
+            String license,
+            LocalDate licenseIssueDate,
+            LocalDate licenseExpiryDate
+    ) {
+        this.userId = userId;
+        this.address = address;
+        this.education = education;
+        this.description = description;
+        this.practiceStartDate = practiceStartDate;
+        this.license = license;
+        this.licenseIssueDate = licenseIssueDate;
+        this.licenseExpiryDate = licenseExpiryDate;
+    }
+
     @Id
     @JsonIgnore
     private Long userId;
@@ -26,19 +45,12 @@ public class DoctorProfile {
     @JsonIgnore
     private User user;
 
-    @NonNull
     private String address;
-    @NonNull
     private String education;
-    @NonNull
     private String description;
-    @NonNull
     private LocalDate practiceStartDate;
-    @NonNull
     private String license;
-    @NonNull
     private LocalDate licenseIssueDate;
-    @NonNull
     private LocalDate licenseExpiryDate;
 
     @ManyToMany(fetch = FetchType.LAZY)

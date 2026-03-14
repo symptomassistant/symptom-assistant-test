@@ -14,9 +14,22 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class PatientProfile {
-    @NonNull
+
+    public PatientProfile(
+            Long userId,
+            String address,
+            LocalDate birthdate,
+            Gender gender,
+            String medicalHistory
+    ) {
+        this.userId = userId;
+        this.address = address;
+        this.birthdate = birthdate;
+        this.gender = gender;
+        this.medicalHistory = medicalHistory;
+    }
+
     @Id
     @JsonIgnore
     private Long userId;
@@ -27,16 +40,12 @@ public class PatientProfile {
     @JsonIgnore
     private User user;
 
-    @NonNull
     private String address;
-    @NonNull
     private LocalDate birthdate;
 
-    @NonNull
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private Gender gender;
 
-    @NonNull
     private String medicalHistory;
 }

@@ -13,14 +13,17 @@ import java.util.Set;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class Specialization {
+
+    public Specialization(String name) {
+        this.name = name;
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotNull
-    @NonNull
     private String name;
 
     @ManyToMany(mappedBy = "specializations")
