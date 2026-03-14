@@ -4,12 +4,13 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @RequiredArgsConstructor
-public class OllamaRequestDto {
+public class OllamaChatRequestDto {
     private String model;
-    private String prompt;
+    private List<OllamaChatMessage> messages;
     private boolean stream;
-    private Integer maxTokens;
 }

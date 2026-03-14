@@ -1,5 +1,6 @@
 package com.symptomassistant.symptom_assistant.user.entity;
 
+import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.UserMessagePayload;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
@@ -31,4 +32,10 @@ public class User {
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(columnDefinition = "USER_ROLE")
     private UserRole role;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private PatientProfile patientProfile;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private DoctorProfile doctorProfile;
 }

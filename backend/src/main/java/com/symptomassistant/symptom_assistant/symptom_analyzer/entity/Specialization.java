@@ -1,16 +1,19 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.util.Set;
+
 @Entity
-@Table(name = "symptoms")
+@Table(name = "specializations")
 @Getter
 @Setter
 @NoArgsConstructor
 @RequiredArgsConstructor
-public class Symptom {
+public class Specialization {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,4 +21,7 @@ public class Symptom {
     @NotNull
     @NonNull
     private String name;
+
+    @ManyToMany(mappedBy = "specializations")
+    private Set<DoctorProfile> doctors;
 }
