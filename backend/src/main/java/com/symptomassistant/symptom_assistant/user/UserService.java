@@ -2,13 +2,11 @@ package com.symptomassistant.symptom_assistant.user;
 
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Specialization;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.SpecializationRepository;
+import com.symptomassistant.symptom_assistant.user.dto.ContactDto;
 import com.symptomassistant.symptom_assistant.user.dto.DoctorDto;
 import com.symptomassistant.symptom_assistant.user.dto.PatientDto;
 import com.symptomassistant.symptom_assistant.user.dto.UserDto;
-import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
-import com.symptomassistant.symptom_assistant.user.entity.PatientProfile;
-import com.symptomassistant.symptom_assistant.user.entity.User;
-import com.symptomassistant.symptom_assistant.user.entity.UserRole;
+import com.symptomassistant.symptom_assistant.user.entity.*;
 import com.symptomassistant.symptom_assistant.user.repository.DoctorProfileRepository;
 import com.symptomassistant.symptom_assistant.user.repository.PatientProfileRepository;
 import com.symptomassistant.symptom_assistant.user.repository.UserRepository;
@@ -17,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -102,5 +101,17 @@ public class UserService {
         Set<Specialization> specs = new HashSet<>(specializationRepository
                 .findAllById(doctorDto.specializationIds()));
         doctorProfile.setSpecializations(specs);
+    }
+
+    public void updateContacts(Long userId, List<ContactDto> contacts) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
+
+        List<UserContact> newContacts = contacts.stream()
+                .map(c ->
+                        new UserContact(user, c.type(), c.value(), c.isPrimary()))
+                .toList();
+
+        user.setContacts(newContacts);
     }
 }
