@@ -8,6 +8,7 @@ import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.DoctorSuggest
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageResponseDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
+import com.symptomassistant.symptom_assistant.user.dto.ContactResponseDto;
 import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
 import com.symptomassistant.symptom_assistant.user.entity.UserContact;
 import com.symptomassistant.symptom_assistant.user.repository.DoctorProfileRepository;
@@ -148,35 +149,18 @@ public class ChatService {
         return messageRepository.save(message);
     }
 
-    private String formatContacts(List<UserContact> contacts) {
-        if (contacts == null || contacts.isEmpty()) {
-            return "";
-        }
-
-        return contacts.stream()
-                .map(contact -> {
-                    String typeLabel = switch (contact.getType()) {
-                        case PHONE -> "Телефон";
-                        case EMAIL -> "Email";
-                        case MESSENGER -> "Мессенджер";
-                        case OTHER -> "Другие формы связи";
-                    };
-
-                    String primaryMark = Boolean.TRUE.equals(contact.getIsPrimary())
-                            ? " (основной)"
-                            : "";
-
-                    return typeLabel + ": " + contact.getValue() + primaryMark;
-                })
-                .collect(Collectors.joining("\n"));
-    }
-
     @Transactional
     public Message getDoctorsContacts(Long chatId, Long doctorId) {
-        String content = formatContacts(
-                userRepository.findById(doctorId).orElseThrow(() ->
+        List<ContactResponseDto> content = userRepository.findById(doctorId).orElseThrow(() ->
                     new ResponseStatusException(HttpStatus.NOT_FOUND, "No such doctor"))
-                    .getContacts());
+                .getContacts()
+                .stream().map(c -> new ContactResponseDto(
+                        c.getId(),
+                        c.getType(),
+                        c.getValue(),
+                        c.getIsPrimary()
+                ))
+                .toList();
 
         Message message = new Message(chatId, MessageType.CONTACTS);
         message.setContactsPayload(new ContactsMessagePayload(

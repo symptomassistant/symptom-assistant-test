@@ -1,11 +1,16 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.symptomassistant.symptom_assistant.user.dto.ContactResponseDto;
+import io.hypersistence.utils.hibernate.type.json.JsonBinaryType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Type;
+
+import java.util.List;
 
 @Entity
 @Table(name = "contacts_message_payload")
@@ -17,7 +22,7 @@ public class ContactsMessagePayload {
     public ContactsMessagePayload(
             Message message,
             Long doctorId,
-            String content
+            List<ContactResponseDto> content
     ) {
         this.message = message;
         this.doctorId = doctorId;
@@ -37,5 +42,7 @@ public class ContactsMessagePayload {
     @NotNull
     private Long doctorId;
 
-    private String content;
+    @Column(columnDefinition = "jsonb")
+    @Type(JsonBinaryType.class)
+    private List<ContactResponseDto> content;
 }
