@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Message } from "../../types/message"
-import { getMessages, sendMessage } from "../../api/chatApi"
+import { findDoctorsApi, getContactsApi, getMessages, sendMessage } from "../../api/chatApi"
 import MessageList from "../MessageList"
 import MessageInput from "../messageInput/MessageInput"
 import { v4 as uuidv4 } from 'uuid'
@@ -60,12 +60,14 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
                 console.log('messages loading')
                 const messages = await getMessages(controller.signal, chatId)
                 setMessages(messages)
+                console.log(messages)
             } catch (err) {
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 404) {
                         navigate('/chats')
                     }
                 }
+                console.log(err)
             }
             setMessageListLoading(false)
         }
@@ -77,6 +79,30 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
         }
     }, [chatId])
 
+    const findDoctors = async () =>{
+        try {
+            setMessageSending(true)
+            const message = await findDoctorsApi(chatId)
+            setMessages(prev => [...prev, message])
+        } catch (e) {
+            console.log(e)
+        } finally {
+            setMessageSending(false)
+        }
+    }
+
+    const getContacts = async (doctorId: number) => {
+        try {
+            setMessageSending(true)
+            const message = await getContactsApi(chatId, doctorId)
+            setMessages(prev => [...prev, message])
+        } catch (e) {
+            console.log(e)
+        } finally {
+            setMessageSending(false)
+        }
+    }
+
     return (
         <div className={styles.chat}>
             {messageListLoading ?
@@ -85,6 +111,7 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
                     <MessageList
                         messages={messages}
                         className={styles.messageList}
+                        getContacts={getContacts}
                     />
                     {messageSending ? <TypingIndicator /> : <></>}
                 </div>
@@ -93,6 +120,8 @@ const Chat: React.FC<ChatProps> = ({ chatId }) => {
                 value={inputValue}
                 onChange={setInputValue}
                 onSend={handleSend}
+                findDoctors={findDoctors}
+                disabled={messageSending}
             />
         </div>
     )

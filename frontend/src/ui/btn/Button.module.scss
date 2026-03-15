@@ -57,6 +57,42 @@
         }
     }
 
+    &--doctors {
+        background: #5377c6;
+        color: #ffffff;
+        border: 1px solid #5377c6;
+        font-size: 14px;
+        border-radius: 30px;
+        height: 30px;
+
+        margin-top: 20px;
+
+        &:hover:not(:disabled) {
+            background: #374f83;
+            border-color: #374f83;
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+    }
+
+    &--input {
+        background: #5377c6;
+        color: #ffffff;
+        font-size: 16px;
+        border-radius: 30px;
+
+        &:hover:not(:disabled) {
+            background: #374f83;
+            border-color: #374f83;
+        }
+
+        &:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+    }
+
     &--ghost {
         background: transparent;
         color: #374151;
