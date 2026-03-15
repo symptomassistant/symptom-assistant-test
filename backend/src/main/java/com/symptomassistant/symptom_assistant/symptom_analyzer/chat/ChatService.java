@@ -8,7 +8,9 @@ import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageRespon
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
 import com.symptomassistant.symptom_assistant.user.entity.DoctorProfile;
+import com.symptomassistant.symptom_assistant.user.entity.UserContact;
 import com.symptomassistant.symptom_assistant.user.repository.DoctorProfileRepository;
+import com.symptomassistant.symptom_assistant.user.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -21,6 +23,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ChatService {
@@ -29,18 +32,24 @@ public class ChatService {
     private final SpecializationRepository specializationRepository;
     private final SymptomAnalyzerService symptomAnalyzerService;
     private final DoctorProfileRepository doctorProfileRepository;
+    private final UserRepository userRepository;
+    private final ContactsMessageRepository contactsMessageRepository;
 
     public ChatService(
             ChatRepository chatRepository,
             MessageRepository messageRepository,
             SpecializationRepository specializationRepository,
             SymptomAnalyzerService symptomAnalyzerService,
-            DoctorProfileRepository doctorProfileRepository) {
+            DoctorProfileRepository doctorProfileRepository,
+            UserRepository userRepository,
+            ContactsMessageRepository contactsMessageRepository) {
         this.chatRepository = chatRepository;
         this.messageRepository = messageRepository;
         this.specializationRepository = specializationRepository;
         this.symptomAnalyzerService = symptomAnalyzerService;
         this.doctorProfileRepository = doctorProfileRepository;
+        this.userRepository = userRepository;
+        this.contactsMessageRepository = contactsMessageRepository;
     }
 
     @Transactional
@@ -123,5 +132,42 @@ public class ChatService {
                 .toList();
 
         return sortedDoctors;
+    }
+
+    private String formatContacts(List<UserContact> contacts) {
+        if (contacts == null || contacts.isEmpty()) {
+            return "";
+        }
+
+        return contacts.stream()
+                .map(contact -> {
+                    String typeLabel = switch (contact.getType()) {
+                        case PHONE -> "Телефон";
+                        case EMAIL -> "Email";
+                        case MESSENGER -> "Мессенджер";
+                        case OTHER -> "Другие формы связи";
+                    };
+
+                    String primaryMark = Boolean.TRUE.equals(contact.getIsPrimary())
+                            ? " (основной)"
+                            : "";
+
+                    return typeLabel + ": " + contact.getValue() + primaryMark;
+                })
+                .collect(Collectors.joining("\n"));
+    }
+
+    @Transactional
+    public ContactsMessage getDoctorsContacts(Long chatId, Long doctorId) {
+        String content = formatContacts(
+                userRepository.findById(doctorId).orElseThrow(() ->
+                    new ResponseStatusException(HttpStatus.NOT_FOUND, "No such doctor"))
+                    .getContacts());
+        ContactsMessage message = new ContactsMessage(
+                chatId,
+                doctorId,
+                content
+        );
+       return contactsMessageRepository.save(message);
     }
 }

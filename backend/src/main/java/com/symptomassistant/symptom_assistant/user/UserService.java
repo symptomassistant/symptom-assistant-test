@@ -10,6 +10,7 @@ import com.symptomassistant.symptom_assistant.user.entity.*;
 import com.symptomassistant.symptom_assistant.user.repository.DoctorProfileRepository;
 import com.symptomassistant.symptom_assistant.user.repository.PatientProfileRepository;
 import com.symptomassistant.symptom_assistant.user.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -38,6 +39,7 @@ public class UserService {
         this.specializationRepository = specializationRepository;
     }
 
+    @Transactional
     public User create(String username, String password, UserRole role) {
         User user = new User(username, password, role);
         if (role == UserRole.PATIENT) {
@@ -64,6 +66,7 @@ public class UserService {
         return new UserDto(user.getId(), user.getUsername(), user.getRole());
     }
 
+    @Transactional
     public void fillInPatientQuestionnaire(Long userId, PatientDto patientDto) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
@@ -80,6 +83,7 @@ public class UserService {
         patientProfile.setMedicalHistory(patientDto.medicalHistory());
     }
 
+    @Transactional
     public void fillInDoctorQuestionnaire(Long userId, DoctorDto doctorDto) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
@@ -103,6 +107,7 @@ public class UserService {
         doctorProfile.setSpecializations(specs);
     }
 
+    @Transactional
     public void updateContacts(Long userId, List<ContactDto> contacts) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No such user"));
@@ -112,6 +117,7 @@ public class UserService {
                         new UserContact(user, c.type(), c.value(), c.isPrimary()))
                 .toList();
 
-        user.setContacts(newContacts);
+        user.getContacts().clear();
+        user.getContacts().addAll(newContacts);
     }
 }

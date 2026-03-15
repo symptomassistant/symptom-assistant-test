@@ -31,7 +31,6 @@ public class PatientProfile {
     }
 
     @Id
-    @JsonIgnore
     private Long userId;
 
     @MapsId

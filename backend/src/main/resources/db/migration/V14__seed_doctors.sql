@@ -1,5 +1,5 @@
 -- Терапевт
-INSERT INTO users (username,password) VALUES ('therapist1','password');
+INSERT INTO users (username, password, role) VALUES ('therapist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (user_id,address,education,description,practice_start_date,license,license_issue_date,license_expiry_date)
 SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Городская поликлиника №1',
@@ -9,7 +9,7 @@ SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),1);
 
 -- Кардиолог
-INSERT INTO users (username,password) VALUES ('cardiologist1','password');
+INSERT INTO users (username, password, role) VALUES ('cardiologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Кардиоцентр',
 'СПбГМУ',
@@ -18,7 +18,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),2);
 
 -- Невролог
-INSERT INTO users (username,password) VALUES ('neurologist1','password');
+INSERT INTO users (username, password, role) VALUES ('neurologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Казань, Неврологический центр',
 'Казанский ГМУ',
@@ -27,7 +27,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),3);
 
 -- Эндокринолог
-INSERT INTO users (username,password) VALUES ('endocrinologist1','password');
+INSERT INTO users (username, password, role) VALUES ('endocrinologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Эндокринологический центр',
 'Сеченовский университет',
@@ -36,7 +36,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),4);
 
 -- Гастроэнтеролог
-INSERT INTO users (username,password) VALUES ('gastroenterologist1','password');
+INSERT INTO users (username, password, role) VALUES ('gastroenterologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Центр гастроэнтерологии',
 'СПбГМУ',
@@ -45,7 +45,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),5);
 
 -- Педиатр
-INSERT INTO users (username,password) VALUES ('pediatrician1','password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Детская поликлиника',
 'РНИМУ им. Пирогова',
@@ -54,7 +54,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),6);
 
 -- Дерматолог
-INSERT INTO users (username,password) VALUES ('dermatologist1','password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Казань, Дерматологический центр',
 'Казанский ГМУ',
@@ -63,7 +63,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),7);
 
 -- Офтальмолог
-INSERT INTO users (username,password) VALUES ('ophthalmologist1','password');
+INSERT INTO users (username, password, role) VALUES ('ophthalmologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Центр зрения',
 'СПбГМУ',
@@ -72,7 +72,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),8);
 
 -- ЛОР
-INSERT INTO users (username,password) VALUES ('ent1','password');
+INSERT INTO users (username, password, role) VALUES ('ent1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, ЛОР центр',
 'Сеченовский университет',
@@ -81,7 +81,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),9);
 
 -- Психиатр
-INSERT INTO users (username,password) VALUES ('psychiatrist1','password');
+INSERT INTO users (username, password, role) VALUES ('psychiatrist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Психиатрическая клиника',
 'СПбГМУ',
@@ -90,7 +90,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),10);
 
 -- Нефролог
-INSERT INTO users (username,password) VALUES ('nephrologist1','password');
+INSERT INTO users (username, password, role) VALUES ('nephrologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Казань, Центр нефрологии',
 'Казанский ГМУ',
@@ -99,7 +99,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),11);
 
 -- Ревматолог
-INSERT INTO users (username,password) VALUES ('rheumatologist1','password');
+INSERT INTO users (username, password, role) VALUES ('rheumatologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Центр ревматологии',
 'Сеченовский университет',
@@ -108,7 +108,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),12);
 
 -- Хирург
-INSERT INTO users (username,password) VALUES ('surgeon1','password');
+INSERT INTO users (username, password, role) VALUES ('surgeon1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Хирургический центр',
 'СПбГМУ',
@@ -117,7 +117,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),13);
 
 -- Стоматолог
-INSERT INTO users (username,password) VALUES ('dentist1','password');
+INSERT INTO users (username, password, role) VALUES ('dentist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Стоматология Центр',
 'МГМСУ',
@@ -126,7 +126,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),14);
 
 -- Гинеколог
-INSERT INTO users (username,password) VALUES ('gynecologist1','password');
+INSERT INTO users (username, password, role) VALUES ('gynecologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Центр женского здоровья',
 'СПбГМУ',
@@ -135,7 +135,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),15);
 
 -- Онколог
-INSERT INTO users (username,password) VALUES ('oncologist1','password');
+INSERT INTO users (username, password, role) VALUES ('oncologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Онкоцентр',
 'Сеченовский университет',
@@ -144,7 +144,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),16);
 
 -- Уролог
-INSERT INTO users (username,password) VALUES ('urologist1','password');
+INSERT INTO users (username, password, role) VALUES ('urologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Казань, Урологический центр',
 'Казанский ГМУ',
@@ -153,7 +153,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),17);
 
 -- Аллерголог
-INSERT INTO users (username,password) VALUES ('allergist1','password');
+INSERT INTO users (username, password, role) VALUES ('allergist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'СПб, Центр аллергологии',
 'СПбГМУ',
@@ -162,7 +162,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),18);
 
 -- Инфекционист
-INSERT INTO users (username,password) VALUES ('infectiologist1','password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Москва, Инфекционная больница',
 'Сеченовский университет',
@@ -171,7 +171,7 @@ INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')),19);
 
 -- Физиотерапевт
-INSERT INTO users (username,password) VALUES ('physiotherapist1','password');
+INSERT INTO users (username, password, role) VALUES ('physiotherapist1','$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile SELECT currval(pg_get_serial_sequence('users','id')),
 'Новосибирск, Центр реабилитации',
 'НГМУ',

@@ -2,6 +2,7 @@ package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.*;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.ContactsMessage;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Message;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -88,4 +89,13 @@ public class ChatController {
             return ResponseEntity.status(err.getStatus()).body(err);
         }
     }
+
+    @PostMapping("/{chatId}/doctors/{doctorId}/contacts")
+    public ContactsMessage getDoctorsContacts(
+            @PathVariable Long chatId,
+            @PathVariable Long doctorId
+    ) {
+        return this.chatService.getDoctorsContacts(chatId, doctorId);
+    }
+
 }

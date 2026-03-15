@@ -2,7 +2,7 @@
 -- ТЕРАПЕВТЫ
 -- =========================================================
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_01', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_01', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -17,7 +17,7 @@ INSERT INTO doctor_profile (
     '2028-03-12';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_02', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_02', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -32,7 +32,7 @@ INSERT INTO doctor_profile (
     '2027-04-20';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_03', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_03', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -47,7 +47,7 @@ INSERT INTO doctor_profile (
     '2025-01-15';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_04', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_04', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -62,7 +62,7 @@ INSERT INTO doctor_profile (
     NULL;
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_05', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_05', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -77,7 +77,7 @@ INSERT INTO doctor_profile (
     '2029-09-01';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_06', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_06', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -92,7 +92,7 @@ INSERT INTO doctor_profile (
     '2026-07-10';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_07', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_07', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -107,7 +107,7 @@ INSERT INTO doctor_profile (
     '2030-02-18';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 1);
 
-INSERT INTO users (username, password) VALUES ('therapist_extra_08', 'password');
+INSERT INTO users (username, password, role) VALUES ('therapist_extra_08', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -126,7 +126,7 @@ INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('user
 -- ПЕДИАТРЫ
 -- =========================================================
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_01', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_01', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -141,7 +141,7 @@ INSERT INTO doctor_profile (
     '2028-01-17';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_02', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_02', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -156,7 +156,7 @@ INSERT INTO doctor_profile (
     '2026-05-30';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_03', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_03', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -171,7 +171,7 @@ INSERT INTO doctor_profile (
     '2030-10-01';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_04', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_04', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -186,7 +186,7 @@ INSERT INTO doctor_profile (
     '2024-08-08';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_05', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_05', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -201,7 +201,7 @@ INSERT INTO doctor_profile (
     '2029-06-15';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_06', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_06', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -216,7 +216,7 @@ INSERT INTO doctor_profile (
     NULL;
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_07', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_07', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -231,7 +231,7 @@ INSERT INTO doctor_profile (
     '2027-12-12';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 6);
 
-INSERT INTO users (username, password) VALUES ('pediatrician_extra_08', 'password');
+INSERT INTO users (username, password, role) VALUES ('pediatrician_extra_08', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -250,7 +250,7 @@ INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('user
 -- ДЕРМАТОЛОГИ
 -- =========================================================
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_01', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_01', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -265,7 +265,7 @@ INSERT INTO doctor_profile (
     '2028-02-14';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_02', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_02', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -280,7 +280,7 @@ INSERT INTO doctor_profile (
     '2025-12-20';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_03', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_03', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -295,7 +295,7 @@ INSERT INTO doctor_profile (
     '2030-01-11';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_04', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_04', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -310,7 +310,7 @@ INSERT INTO doctor_profile (
     '2027-06-01';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_05', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_05', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -325,7 +325,7 @@ INSERT INTO doctor_profile (
     '2029-09-09';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_06', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_06', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -340,7 +340,7 @@ INSERT INTO doctor_profile (
     NULL;
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_07', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_07', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -355,7 +355,7 @@ INSERT INTO doctor_profile (
     '2026-10-10';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 7);
 
-INSERT INTO users (username, password) VALUES ('dermatologist_extra_08', 'password');
+INSERT INTO users (username, password, role) VALUES ('dermatologist_extra_08', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -374,7 +374,7 @@ INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('user
 -- ИНФЕКЦИОНИСТЫ
 -- =========================================================
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_01', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_01', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -389,7 +389,7 @@ INSERT INTO doctor_profile (
     '2028-01-25';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_02', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_02', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -404,7 +404,7 @@ INSERT INTO doctor_profile (
     '2027-04-02';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_03', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_03', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -419,7 +419,7 @@ INSERT INTO doctor_profile (
     '2030-03-15';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_04', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_04', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -434,7 +434,7 @@ INSERT INTO doctor_profile (
     '2024-06-06';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_05', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_05', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -449,7 +449,7 @@ INSERT INTO doctor_profile (
     '2027-11-11';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_06', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_06', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -464,7 +464,7 @@ INSERT INTO doctor_profile (
     NULL;
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_07', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_07', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
@@ -479,7 +479,7 @@ INSERT INTO doctor_profile (
     '2026-02-02';
 INSERT INTO doctors_specializations VALUES (currval(pg_get_serial_sequence('users','id')), 19);
 
-INSERT INTO users (username, password) VALUES ('infectiologist_extra_08', 'password');
+INSERT INTO users (username, password, role) VALUES ('infectiologist_extra_08', '$2a$12$jGO3rIuFRN42py6CBB.lZulVWAK7sagD2dVwRLPxg9/YkOBVWjfcS','DOCTOR'::USER_ROLE);
 INSERT INTO doctor_profile (
     user_id, address, education, description,
     practice_start_date, license, license_issue_date, license_expiry_date
