@@ -25,6 +25,7 @@ public class AssistantMessagePayload {
     ) {
         this.message = message;
         this.possibleCauses = possibleCauses;
+        this.recommendations = recommendations;
         this.urgency = urgency;
         this.doctors = doctors;
     }

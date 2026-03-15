@@ -59,7 +59,12 @@ public class ChatService {
         Message savedUserMessage = this.messageRepository.save(userMessage);
 
         Pageable pageable = PageRequest.of(0, 8, Sort.by("createdAt").descending());
-        List<Message> messages = this.messageRepository.findByChatId(chatId, pageable).reversed();
+        List<Message> messages = this.messageRepository.findAssistantUserByChatId(
+                        chatId,
+                        List.of(MessageType.USER, MessageType.ASSISTANT),
+                        pageable
+                )
+                .reversed();
 
         AssistantMessageDto dto = this.symptomAnalyzerService
                 .getAssistantResponse(chat.getContext(), messages);
@@ -92,7 +97,7 @@ public class ChatService {
                 new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found")
         );
         Pageable pageable = PageRequest.of(0, 100, Sort.by("createdAt").ascending());
-        return this.messageRepository.findByChatId(chatId, pageable);
+        return this.messageRepository.findAllByChatId(chatId, pageable);
     }
 
     public List<ChatDto> getChats(Long userId) {
