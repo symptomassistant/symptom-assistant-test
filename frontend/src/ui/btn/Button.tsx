@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.scss'
 
-type ButtonVariant = 'submit' | 'ghost' | 'secondary' | 'standard'
+type ButtonVariant = 'submit' | 'ghost' | 'secondary' | 'standard' | 'doctors' | 'input'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: ButtonVariant,

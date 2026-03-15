@@ -2,6 +2,7 @@ package com.symptomassistant.symptom_assistant.symptom_analyzer.chat;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.*;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.ContactsMessagePayload;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.Message;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -76,4 +77,25 @@ public class ChatController {
     public void deleteChat(@PathVariable Long chatId) {
         this.chatService.deleteChat(chatId);
     }
+
+    @PostMapping("/{chatId}/doctors")
+    public ResponseEntity<?> findDoctors(@PathVariable Long chatId) {
+        try {
+            return ResponseEntity.status(HttpStatus.OK).body(this.chatService.findDoctors(chatId));
+        } catch (JsonProcessingException e) {
+            ProblemDetail err = ProblemDetail.forStatus(HttpStatus.SERVICE_UNAVAILABLE);
+            err.setTitle("The service is temporarily unavailable");
+            err.setDetail(e.getMessage());
+            return ResponseEntity.status(err.getStatus()).body(err);
+        }
+    }
+
+    @PostMapping("/{chatId}/doctors/{doctorId}/contacts")
+    public Message getDoctorsContacts(
+            @PathVariable Long chatId,
+            @PathVariable Long doctorId
+    ) {
+        return this.chatService.getDoctorsContacts(chatId, doctorId);
+    }
+
 }

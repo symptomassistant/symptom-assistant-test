@@ -6,9 +6,9 @@
 .card {
     background: #ffffff;
     border-radius: 30px;
-    padding: 14px 16px;
+    padding: 0px 16px;
     border: 1px solid rgba(0, 0, 0, 0.28);
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.45;
 }
 
@@ -31,7 +31,7 @@
     gap: 16px;
     font-weight: 600;
     margin: 20px 0;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .section ul {
@@ -45,7 +45,7 @@
 
 .urgency {
     font-weight: 600;
-    font-size: 22px;
+    font-size: 18px;
 }
 
 .safe {
@@ -66,10 +66,10 @@
     }
 
     .card {
-        font-size: 16px;
+        font-size: 14px;
     }
 
     .sectionHeader {
-        font-size: 16px;
+        font-size: 14px;
     }
 }

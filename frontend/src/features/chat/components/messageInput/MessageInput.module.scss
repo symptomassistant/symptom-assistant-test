@@ -10,9 +10,14 @@
 }
 
 .button {
-    height: 44px;
-    align-self: center;
+    height: 35px;
     flex-shrink: 0;
+}
+
+.buttonWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 @media (max-width: 768px) {

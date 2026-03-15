@@ -55,7 +55,7 @@ public class AuthService {
         String refreshToken = jwtService.generateRefreshToken(userId, role);
         String csrfToken = UUID.randomUUID().toString();
 
-        this.refreshRepo.save(new RefreshToken(refreshToken, OffsetDateTime.now().plusDays(7), userId));
+        this.refreshRepo.save(new RefreshToken(refreshToken, userId, OffsetDateTime.now().plusDays(7)));
         return new Tokens(accessToken, refreshToken, csrfToken);
     }
 

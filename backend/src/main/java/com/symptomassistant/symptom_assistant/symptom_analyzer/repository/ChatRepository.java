@@ -28,4 +28,8 @@ public interface ChatRepository extends JpaRepository<Chat, Long> {
     );
 
     <T> List<T> findAllByUserIdOrderByIdDesc(Long userId, Class<T> type);
+
+    @Modifying
+    @Query("UPDATE Chat c SET c.context = :context WHERE c.id = :chatId")
+    int updateContextById(@Param("chatId") Long chatId, @Param("context") String context);
 }

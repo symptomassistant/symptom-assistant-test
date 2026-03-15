@@ -40,3 +40,13 @@ export const createChat = async (properties: { title: string }): Promise<Chat> =
 export const deleteChat = async (chatId: number): Promise<void> => {
     await api.delete(`/chat/${chatId}`)
 }
+
+export const findDoctorsApi = async (chatId: number): Promise<Message> => {
+    const { data } = await api.post<MessageDto>(`/chat/${chatId}/doctors`)
+    return mapMessage(data)
+}
+
+export const getContactsApi = async (chatId: number, doctorId: number): Promise<Message> => {
+    const { data } = await api.post<MessageDto>(`/chat/${chatId}/doctors/${doctorId}/contacts`)
+    return mapMessage(data)
+}

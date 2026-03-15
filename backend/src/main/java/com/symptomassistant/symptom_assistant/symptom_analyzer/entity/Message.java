@@ -15,23 +15,26 @@ import java.time.OffsetDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class Message {
+
+    public Message(Long chatId, MessageType type) {
+        this.chatId = chatId;
+        this.type = type;
+        this.createdAt = OffsetDateTime.now();
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NonNull
     @NotNull
     @JsonIgnore
     private Long chatId;
 
-    @NonNull
     @NotNull
     private OffsetDateTime createdAt;
 
-    @NonNull
     @NotNull
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
@@ -42,4 +45,10 @@ public class Message {
 
     @OneToOne(mappedBy = "message", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private AssistantMessagePayload assistantPayload;
+
+    @OneToOne(mappedBy = "message", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private DoctorSuggestionsMessagePayload doctorSuggestionsPayload;
+
+    @OneToOne(mappedBy = "message", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private ContactsMessagePayload contactsPayload;
 }

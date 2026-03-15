@@ -9,19 +9,22 @@ import lombok.*;
 @Getter
 @Setter
 @NoArgsConstructor
-@RequiredArgsConstructor
 public class UserMessagePayload {
+
+    public UserMessagePayload(Message message, String content) {
+        this.message = message;
+        this.content = content;
+    }
+
     @Id
     @JsonIgnore
     private Long messageId;
 
-    @NonNull
     @MapsId
     @OneToOne
     @JoinColumn(name = "message_id")
     @JsonIgnore
     private Message message;
 
-    @NonNull
     private String content;
 }

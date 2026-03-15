@@ -59,7 +59,7 @@ const CreateChatForm: React.FC<CreateChatFormProps> = ({ setChats }) => {
                 <Button variant="standard">Создать чат</Button>
             </ModalForm>
 
-            <Button type="button" variant="standard" onClick={() => setOpen(true)}>
+            <Button type="button" variant="input" onClick={() => setOpen(true)}>
                 Начать новый чат
             </Button>
         </div>
