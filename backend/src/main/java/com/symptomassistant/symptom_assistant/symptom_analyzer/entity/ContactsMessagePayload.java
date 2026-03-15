@@ -1,43 +1,41 @@
 package com.symptomassistant.symptom_assistant.symptom_analyzer.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.OffsetDateTime;
-
 @Entity
-@Table(name = "contacts_messages")
+@Table(name = "contacts_message_payload")
 @Getter
 @Setter
 @NoArgsConstructor
-public class ContactsMessage {
+public class ContactsMessagePayload {
 
-    public ContactsMessage(
-            Long chatId,
+    public ContactsMessagePayload(
+            Message message,
             Long doctorId,
             String content
     ) {
-        this.chatId = chatId;
+        this.message = message;
         this.doctorId = doctorId;
         this.content = content;
-        this.createdAt = OffsetDateTime.now();
     }
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @JsonIgnore
+    private Long messageId;
 
-    @NotNull
-    private Long chatId;
+    @MapsId
+    @OneToOne
+    @JoinColumn(name = "message_id")
+    @JsonIgnore
+    private Message message;
 
     @NotNull
     private Long doctorId;
 
     private String content;
-
-    @NotNull
-    private OffsetDateTime createdAt;
 }

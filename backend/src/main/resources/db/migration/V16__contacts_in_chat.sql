@@ -5,5 +5,3 @@ CREATE TABLE contacts_messages (
     content TEXT,
     created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
 );
-
-ALTER TABLE doctor_suggestions RENAME COLUMN chatId TO chat_id;

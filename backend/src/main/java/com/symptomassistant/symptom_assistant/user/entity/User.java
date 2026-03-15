@@ -38,6 +38,8 @@ public class User {
     @Column(columnDefinition = "USER_ROLE")
     private UserRole role;
 
+    private String fullName;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private PatientProfile patientProfile;
 

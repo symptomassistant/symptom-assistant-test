@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.SymptomAnalyzerService;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.AssistantMessageDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.ChatDto;
+import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.DoctorSuggestionDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.dto.MessageResponseDto;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.entity.*;
 import com.symptomassistant.symptom_assistant.symptom_analyzer.repository.*;
@@ -20,7 +21,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
-import java.time.OffsetDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,7 +33,6 @@ public class ChatService {
     private final SymptomAnalyzerService symptomAnalyzerService;
     private final DoctorProfileRepository doctorProfileRepository;
     private final UserRepository userRepository;
-    private final ContactsMessageRepository contactsMessageRepository;
 
     public ChatService(
             ChatRepository chatRepository,
@@ -41,15 +40,13 @@ public class ChatService {
             SpecializationRepository specializationRepository,
             SymptomAnalyzerService symptomAnalyzerService,
             DoctorProfileRepository doctorProfileRepository,
-            UserRepository userRepository,
-            ContactsMessageRepository contactsMessageRepository) {
+            UserRepository userRepository) {
         this.chatRepository = chatRepository;
         this.messageRepository = messageRepository;
         this.specializationRepository = specializationRepository;
         this.symptomAnalyzerService = symptomAnalyzerService;
         this.doctorProfileRepository = doctorProfileRepository;
         this.userRepository = userRepository;
-        this.contactsMessageRepository = contactsMessageRepository;
     }
 
     @Transactional
@@ -111,14 +108,14 @@ public class ChatService {
     }
 
     @Transactional
-    public List<DoctorProfile> findDoctors(Long chatId) throws JsonProcessingException {
+    public Message findDoctors(Long chatId) throws JsonProcessingException {
         Chat chat = this.chatRepository.findById(chatId)
                 .orElseThrow(() ->  new ResponseStatusException(HttpStatus.NOT_FOUND, "Chat not found"));
 
         List<Long> specializationIds = this.symptomAnalyzerService.analyzeContext(chat.getContext());
         List<DoctorProfile> doctors = doctorProfileRepository.findAllBySpecializationIds(specializationIds);
 
-        List<DoctorProfile> sortedDoctors = doctors.stream()
+        List<DoctorSuggestionDto> sortedDoctors = doctors.stream()
                 .filter(d -> d.getLicense() != null && !d.getLicenseExpiryDate().isBefore(LocalDate.now()))
                 .sorted(Comparator
                         .comparing((DoctorProfile d) ->
@@ -129,9 +126,21 @@ public class ChatService {
                         .thenComparing(DoctorProfile::getPracticeStartDate)
                 )
                 .limit(5)
+                .map(d -> new DoctorSuggestionDto(
+                        d.getUserId(),
+                        d.getUser().getFullName(),
+                        d.getSpecializations().stream().map(Specialization::getName).toList(),
+                        d.getAddress(),
+                        d.getEducation(),
+                        d.getDescription(),
+                        d.getPracticeStartDate()
+                ))
                 .toList();
 
-        return sortedDoctors;
+        Message message = new Message(chatId, MessageType.DOCTOR_SUGGESTIONS);
+        message.setDoctorSuggestionsPayload(new DoctorSuggestionsMessagePayload(message, sortedDoctors));
+
+        return messageRepository.save(message);
     }
 
     private String formatContacts(List<UserContact> contacts) {
@@ -158,16 +167,19 @@ public class ChatService {
     }
 
     @Transactional
-    public ContactsMessage getDoctorsContacts(Long chatId, Long doctorId) {
+    public Message getDoctorsContacts(Long chatId, Long doctorId) {
         String content = formatContacts(
                 userRepository.findById(doctorId).orElseThrow(() ->
                     new ResponseStatusException(HttpStatus.NOT_FOUND, "No such doctor"))
                     .getContacts());
-        ContactsMessage message = new ContactsMessage(
-                chatId,
+
+        Message message = new Message(chatId, MessageType.CONTACTS);
+        message.setContactsPayload(new ContactsMessagePayload(
+                message,
                 doctorId,
                 content
-        );
-       return contactsMessageRepository.save(message);
+        ));
+
+       return messageRepository.save(message);
     }
 }

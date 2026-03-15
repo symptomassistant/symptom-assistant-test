@@ -10,19 +10,13 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
-//    @Query(
-//            """
-//            SELECT m
-//            FROM Message m
-//            LEFT JOIN FETCH m.userPayload
-//            LEFT JOIN FETCH m.assistantPayload
-//            WHERE m.chatId = :chatId
-//            ORDER BY createdAt asc
-//            """
-//    )
-//    List<Message> findAllByChatId(@Param("chatId") Long chatId, Pageable pageable);
 
-    @EntityGraph(attributePaths = {"userPayload", "assistantPayload"})
+    @EntityGraph(attributePaths = {
+            "userPayload",
+            "assistantPayload",
+            "contactsPayload",
+            "doctorSuggestionsPayload"
+    })
     @Query("SELECT m FROM Message m WHERE m.chatId = :chatId")
     List<Message> findByChatId(@Param("chatId") Long chatId, Pageable pageable);
 }
